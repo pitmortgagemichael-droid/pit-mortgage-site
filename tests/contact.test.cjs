@@ -7,7 +7,9 @@ const button=element('button');button.dataset={lead:'MRTA / MLTA 比较'};
 const dialog=element('quick-contact');dialog.showModal=()=>{dialog.open=true};dialog.close=()=>{dialog.open=false;dialog.handlers.close()};
 let opened=[];
 vm.runInNewContext(readFileSync('contact.js','utf8'),{
- document:{getElementById:element,querySelector:()=>element('close'),querySelectorAll:()=>[button]},
+ document:{getElementById:id=> /^quick-(contact|form|name|phone|interest|error)$/.test(id) ? element(id) : null,
+   querySelector:selector=>selector === '.dialog-close' ? element('close') : null,
+   querySelectorAll:selector=>selector === '[data-lead]' ? [button] : []},
  window:{open:(...args)=>opened.push(args)}
 });
 button.handlers.click({preventDefault(){}});

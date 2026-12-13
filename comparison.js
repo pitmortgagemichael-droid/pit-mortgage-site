@@ -13,8 +13,46 @@
   const money = n => 'RM ' + n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const ids = ['amount', 'a-rate', 'a-years', 'b-rate', 'b-years'];
   const fields = ids.map(id => byId('compare-' + id));
+  const copy = {
+    zh: {
+      invalid: '请输入有效金额（RM 1,000–100,000,000）、利率（0–20%）及整数年限（1–40年）。',
+      monthlyTie: '两种方案的预估月供相同。',
+      monthly: (n, less) => `方案 B 每月${less ? '少供' : '多供'} ${n}。`,
+      totalTie: '两种方案的预估总还款相同（未计费用）。',
+      total: (n, less) => `方案 B 全期总还款${less ? '减少' : '增加'} ${n}（未计费用）。`,
+      longer: '注意：方案 B 延长了还款年限。',
+      shareTitle: '贷款比较（估算，非银行报价）', principal: '本金', next: '请帮我进一步比较费用与条款。',
+      option: (label, rate, years, payment) => `方案 ${label}：${rate}% / ${years}年 / 月供 ${payment}`,
+    },
+    en: {
+      invalid: 'Enter a valid amount (RM 1,000–100,000,000), rate (0–20%) and term in whole years (1–40).',
+      monthlyTie: 'Both options have the same estimated monthly payment.',
+      monthly: (n, less) => `Option B costs ${n} ${less ? 'less' : 'more'} per month.`,
+      totalTie: 'Both options have the same estimated total repayment (excluding fees).',
+      total: (n, less) => `Option B costs ${n} ${less ? 'less' : 'more'} in total over the loan term (excluding fees).`,
+      longer: 'Note: Option B has a longer repayment term.',
+      shareTitle: 'Loan comparison (estimate, not a bank quote)', principal: 'Principal', next: 'Please help me compare the fees and terms.',
+      option: (label, rate, years, payment) => `Option ${label}: ${rate}% / ${years} years / ${payment} per month`,
+    },
+    ms: {
+      invalid: 'Masukkan amaun yang sah (RM 1,000–100,000,000), kadar (0–20%) dan tempoh dalam tahun penuh (1–40).',
+      monthlyTie: 'Anggaran ansuran bulanan kedua-dua pilihan adalah sama.',
+      monthly: (n, less) => `Ansuran bulanan Pilihan B ${less ? 'lebih rendah' : 'lebih tinggi'} sebanyak ${n}.`,
+      totalTie: 'Anggaran jumlah bayaran balik kedua-dua pilihan adalah sama (tidak termasuk fi).',
+      total: (n, less) => `Jumlah bayaran balik Pilihan B ${less ? 'berkurang' : 'meningkat'} sebanyak ${n} sepanjang tempoh pinjaman (tidak termasuk fi).`,
+      longer: 'Nota: Tempoh bayaran balik Pilihan B lebih panjang.',
+      shareTitle: 'Perbandingan pinjaman (anggaran, bukan sebut harga bank)', principal: 'Pokok pinjaman', next: 'Tolong bantu saya bandingkan fi dan syarat.',
+      option: (label, rate, years, payment) => `Pilihan ${label}: ${rate}% / ${years} tahun / ${payment} sebulan`,
+    },
+  };
+  // The language switch owns the document locale; calculator input never controls it.
+  const currentCopy = () => {
+    const language = document.documentElement.lang;
+    return language === 'en-MY' ? copy.en : language === 'ms-MY' ? copy.ms : copy.zh;
+  };
   let summary = '';
   function update() {
+    const t = currentCopy();
     const values = fields.map(el => el.value.trim() === '' ? NaN : Number(el.value));
     const [amount, ar, ay, br, by] = values;
     const a = loan(amount, ar, ay), b = loan(amount, br, by);
@@ -24,18 +62,21 @@
     }
     byId('compare-share').disabled = !a || !b;
     if (!a || !b) {
-      byId('compare-difference').textContent = '请输入有效金额（RM 1,000–100,000,000）、利率（0–20%）及整数年限（1–40年）。';
+      byId('compare-difference').textContent = t.invalid;
       byId('compare-cost').textContent = '';
       summary = '';
       return;
     }
     const delta = a.monthly - b.monthly;
     const totalDelta = a.total - b.total;
-    const difference = Math.abs(delta) < .005 ? '两种方案的预估月供相同。' : `方案 B 每月${delta > 0 ? '少供' : '多供'} ${money(Math.abs(delta))}。`;
-    const cost = Math.abs(totalDelta) < .005 ? '两种方案的预估总还款相同（未计费用）。' : `方案 B 全期总还款${totalDelta > 0 ? '减少' : '增加'} ${money(Math.abs(totalDelta))}（未计费用）。`;
+    const difference = Math.abs(delta) < .005 ? t.monthlyTie : t.monthly(money(Math.abs(delta)), delta > 0);
+    const cost = Math.abs(totalDelta) < .005 ? t.totalTie : t.total(money(Math.abs(totalDelta)), totalDelta > 0);
+    const costWithTerm = by > ay ? cost + ' ' + t.longer : cost;
     byId('compare-difference').textContent = difference;
-    byId('compare-cost').textContent = cost + (by > ay ? ' 注意：方案 B 延长了还款年限。' : '');
-    summary = `贷款比较（估算，非银行报价）\n本金：${money(amount)}\n方案 A：${ar}% / ${ay}年 / 月供 ${money(a.monthly)}\n方案 B：${br}% / ${by}年 / 月供 ${money(b.monthly)}\n${difference}\n${cost}\n请帮我进一步比较费用与条款。`;
+    byId('compare-cost').textContent = costWithTerm;
+    summary = [t.shareTitle, t.principal + ': ' + money(amount),
+      t.option('A', ar, ay, money(a.monthly)), t.option('B', br, by, money(b.monthly)),
+      difference, costWithTerm, t.next].join('\n');
   }
   fields.forEach(el => el.addEventListener('input', update));
   byId('compare-reset').addEventListener('click', () => {
@@ -50,6 +91,7 @@
     root.showHome('#contact');
     box.dispatchEvent(new Event('input', { bubbles: true }));
   });
+  root.__compareRedraw = update;
   update();
 })(typeof window === 'undefined' ? globalThis : window);
 

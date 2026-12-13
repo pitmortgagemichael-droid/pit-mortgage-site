@@ -1,4 +1,4 @@
-# PIT Mortgage · 富二贷
+# 富二贷
 User-agent: *
 Allow: /
 

@@ -12,6 +12,14 @@
 "贷款计算":{en:"Calculator",ms:"Kalkulator"},
 "认识 Michael":{en:"About Michael",ms:"Tentang Michael"},
 "留下联系方式 ↗":{en:"Get in touch ↗",ms:"Hubungi saya ↗"},
+"买房或转贷，":{en:"Buying or refinancing?",ms:"Nak beli rumah atau refinance?"},
+"先把房贷算清楚。":{en:"Start with the loan numbers.",ms:"Kira pinjaman dulu."},
+"我是 Michael Liang。我帮你比较月供、总利息和贷款条件，再一起整理申请文件。":{en:"I’m Michael Liang. I’ll help you compare monthly payments, total interest and loan terms, then prepare the application documents with you.",ms:"Saya Michael Liang. Saya bantu anda bandingkan ansuran bulanan, jumlah faedah dan syarat pinjaman, kemudian sediakan dokumen permohonan bersama."},
+"WhatsApp Michael ↗":{en:"WhatsApp Michael ↗",ms:"WhatsApp Michael ↗"},
+"WhatsApp 咨询 ↗":{en:"Chat on WhatsApp ↗",ms:"Chat di WhatsApp ↗"},
+"WhatsApp 无需填表。最终批准与条款由银行决定。":{en:"No form needed. Approval and final terms are up to the bank.",ms:"Tak perlu isi borang. Kelulusan dan syarat akhir ditentukan oleh bank."},
+"房贷 · 转贷 · 保障比较":{en:"Home loans · Refinance · Protection",ms:"Pinjaman rumah · Refinance · Perlindungan"},
+"算月供":{en:"Calculator",ms:"Kalkulator"},
 "房贷与保障，":{en:"Your loan and your cover,",ms:"Pinjaman dan perlindungan,"},
 "一起看清楚。":{en:"seen clearly.",ms:"dilihat dengan jelas."},
 "买房 Housing loan":{en:"Housing loan",ms:"Pinjaman rumah"},
@@ -58,6 +66,9 @@
 "总还款（本金 + 利息）":{en:"Total repayment (principal + interest)",ms:"Jumlah bayaran (pokok + faedah)"},
 "把比较结果带到咨询表 →":{en:"Take this comparison to the enquiry form →",ms:"Bawa perbandingan ini ke borang →"},
 "了解服务":{en:"See the services",ms:"Lihat perkhidmatan"},
+"示例利率不是银行报价。按每月等额本息、利率全期不变计算，不含律师费、估价费、印花税、保险、锁定期罚款及其他费用；未模拟每日计息、额外还款或浮动利率。年限较长可降低月供，但可能增加总利息。转贷请填现有剩余本金及剩余年限；此工具不计算套现或转贷回本期。":
+ {en:"Example rates are not bank quotes. Estimates use equal monthly payments and a rate that stays fixed throughout the term. They exclude legal and valuation fees, stamp duty, insurance, lock-in penalties and other costs. They do not model daily interest, extra repayments or variable rates. A longer term can lower monthly payments but may increase total interest. For refinancing, enter your outstanding principal and remaining term. This tool does not calculate cash-out or the refinance break-even period.",
+  ms:"Kadar contoh bukan sebut harga bank. Anggaran menggunakan ansuran bulanan sama rata dengan kadar yang kekal sepanjang tempoh. Anggaran tidak termasuk fi guaman dan penilaian, duti setem, insurans, penalti tempoh terkunci atau kos lain. Faedah harian, bayaran tambahan dan kadar berubah tidak diambil kira. Tempoh lebih panjang boleh mengurangkan ansuran bulanan tetapi mungkin menambah jumlah faedah. Untuk refinance, masukkan baki pokok dan baki tempoh. Kalkulator ini tidak mengira tunai tambahan atau tempoh pulang modal refinance."},
 "输入仅在当前页面计算，不会自动发送。结果为估算，不代表可贷额度或批准。":
  {en:"Everything is calculated in your browser and nothing is sent automatically. These are estimates, not a lending limit or an approval.",
   ms:"Semua dikira dalam pelayar anda dan tiada apa dihantar secara automatik. Ini anggaran sahaja, bukan had pinjaman atau kelulusan."},
@@ -187,7 +198,7 @@
   var LANGS = ['zh', 'en', 'ms'];
   var cur = localStorage.getItem('pms.lang') || 'zh';
   // only the main sections are translated; the rest stays Chinese on purpose
-  var SCOPE = '.nav-inner, section.hero, section.strip, #tabbar, #compare, #protection, .consult-band, #services, #contact';
+  var SCOPE = '.nav-inner, section.hero, section.strip, .contact-dock, #tabbar, #compare, #protection, .consult-band, #services, #contact';
 
   function translateNode(node, lang) {
     var raw = node.nodeValue;
@@ -224,6 +235,10 @@
     if (window.__protRedraw) window.__protRedraw();
     if (window.__compareRedraw) window.__compareRedraw();
   };
-  document.addEventListener('DOMContentLoaded', function () { apply(cur); });
-  if (document.readyState !== 'loading') apply(cur);
+  function initialApply() {
+    apply(cur);
+    if (window.__compareRedraw) window.__compareRedraw();
+  }
+  document.addEventListener('DOMContentLoaded', initialApply);
+  if (document.readyState !== 'loading') initialApply();
 })();
