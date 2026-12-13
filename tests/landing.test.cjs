@@ -31,7 +31,7 @@ test('nav, hero, and dock open the exact public number without invoking a form',
  }
  assert.match(html, /<dialog id="quick-contact"/);
  assert.match(html, /href="professional\.css\?v=20261203-landing"/);
- assert.match(html, /src="i18n\.js\?v=20261203-landing"/);
+ assert.match(html, /src="i18n\.js\?v=20261213-en"/);
 });
 test('switching to English and BM translates the headline and sticky CTA, then restores Chinese', () => {
  const vm = require('node:vm');
@@ -49,5 +49,5 @@ test('switching to English and BM translates the headline and sticky CTA, then r
  assert.deepEqual(nodes.map(n=>n.nodeValue),['Nak beli rumah atau refinance?','Kira pinjaman dulu.','Chat di WhatsApp ↗','Kalkulator']);
  assert.equal(document.documentElement.lang,'ms-MY');
  window.setLang('zh');
- assert.deepEqual(nodes.map(n=>n.nodeValue),['买房或转贷，','先把房贷算清楚。','WhatsApp 咨询 ↗','算月供']);
+ assert.deepEqual(nodes.map(n=>n.nodeValue),['买房或 Refinance，','先把 Loan 算清楚。','WhatsApp 咨询 ↗','算月供']);
 });

@@ -195,10 +195,164 @@
   };
   for (var k in MORE) T[k] = MORE[k];
 
+  /* ── 13 Dec 2026: whole page in three languages. English is the main language.
+     zh = Malaysian-Chinese wording that replaces the source (Refinance, Loan, Cash out, Lock-in, IC…). ── */
+  var EXTRA = {
+"买房或转贷，":{zh:"买房或 Refinance，"},
+"先把房贷算清楚。":{zh:"先把 Loan 算清楚。"},
+"房贷 · 转贷 · 保障比较":{zh:"房贷 · Refinance · 保障比较"},
+"转贷 Refinance":{zh:"Refinance 重新贷款"},
+"买房或考虑转贷？我是 Michael Liang，帮你比较月供、总利息与贷款条件，再一起整理申请文件、跟进审核。最终批准与条款由银行决定。":{zh:"买房或想 Refinance？我是 Michael Liang，帮你比较月供、总利息和 Loan 条件，再一起准备文件、跟进 Bank 审批。最后批不批、条件怎样，由银行决定。"},
+"利率降了、想套现、或想合并债务？我帮你算清楚现在转贷划不划算，不是利率一降就该马上做。":{zh:"利率降了、想 Cash out、或想合并债务？我帮你算清楚现在 Refinance 划不划算，不是利率一降就要马上做。"},
+"适合：准备转贷、套现或卖房的人":{zh:"适合：准备 Refinance、Cash out 或卖屋的人"},
+"适合：已经供了几年房贷的人":{zh:"适合：已经供了几年 Loan 的人"},
+"公务员房屋贷款 Government Loan":{zh:"公务员房贷 Government Loan"},
+"房屋贷款":{zh:"房屋 Loan"},
+"房屋贷款 New Housing Loan":{zh:"买屋 Loan New Housing Loan"},
+"示例利率不是银行报价。按每月等额本息、利率全期不变计算，不含律师费、估价费、印花税、保险、锁定期罚款及其他费用；未模拟每日计息、额外还款或浮动利率。年限较长可降低月供，但可能增加总利息。转贷请填现有剩余本金及剩余年限；此工具不计算套现或转贷回本期。":{zh:"示例利率不是银行报价。按每月同样供款、利率全期不变计算，不包括 Lawyer fee、Valuation fee、印花税、保险、Lock-in 罚款和其他费用；没有模拟每日计息、额外还款或浮动利率。年限拉长月供会低一点，但总利息可能更多。Refinance 请填现在剩下的本金和年限；这个工具不算 Cash out 或回本期。"},
+
+"此表格不会在本站提交或保存。点击后会将所填内容带到 WhatsApp，由你确认发送给 Michael。月收入可留空；初步咨询无需提供身份证或银行文件。":{zh:"此表格不会在本站提交或保存。点击后会将所填内容带到 WhatsApp，由你确认发送给 Michael。月收入可留空；初步咨询无需提供IC或Bank 文件。"},
+"跳到主要内容":{en:"Skip to main content",ms:"Langkau ke kandungan utama"},
+"中文":{en:"中文",ms:"中文"},
+"加入 Ownlly 社区 · 真实案例、新手提问、防骗提醒 ↓":{en:"Join the Ownlly community · real cases, beginner questions, scam alerts ↓",ms:"Sertai komuniti Ownlly · kes sebenar, soalan pemula, amaran scam ↓",zh:"加入 Ownlly 社区 · 真实 Case、新手发问、防骗提醒 ↓"},
+"比较保单时，重点看这六项":{en:"Six things to compare between policies",ms:"Enam perkara untuk dibandingkan antara polisi"},
+"比较重点":{en:"What to compare",ms:"Perkara"},
+"保障金额":{en:"Sum covered",ms:"Jumlah perlindungan"},
+"按约定时间表递减。":{en:"Reduces on an agreed schedule.",ms:"Berkurang mengikut jadual yang dipersetujui."},
+"通常在约定期内保持水平。":{en:"Usually stays level for the agreed term.",ms:"Biasanya kekal sama sepanjang tempoh yang dipersetujui."},
+"保障事项":{en:"What is covered",ms:"Apa yang dilindungi"},
+"常见为身故及永久完全残疾（TPD）；须核对定义、除外责任、年龄限制与保障结束时间。":{en:"Usually death and total permanent disability (TPD). Check the definitions, exclusions, age limits and when cover ends.",ms:"Biasanya kematian dan hilang upaya kekal menyeluruh (TPD). Semak definisi, pengecualian, had umur dan bila perlindungan tamat."},
+"保费怎么付":{en:"How the premium is paid",ms:"Cara bayar premium"},
+"常见为一次性保费；如加入贷款，会产生融资成本。":{en:"Usually a single premium. If it is added to the loan, you pay interest on it too.",ms:"Biasanya premium sekali bayar. Kalau dimasukkan dalam loan, anda bayar faedah ke atasnya juga."},
+"可能为一次性或分期缴费，取决于产品；MLTA 不代表一定月付。":{en:"Single or instalment premium, depending on the product. MLTA does not always mean monthly payments.",ms:"Sekali bayar atau ansuran, bergantung pada produk. MLTA tidak semestinya bayaran bulanan."},
+"赔款给谁":{en:"Who receives the payout",ms:"Siapa terima pampasan"},
+"核对保单持有人、转让予银行的安排及受益条款。MLTA 不代表赔款一定全部直接给家人。":{en:"Check the policy owner, any assignment to the bank, and the beneficiary terms. MLTA does not always mean the whole payout goes to your family.",ms:"Semak pemilik polisi, penyerahan hak kepada bank dan terma penerima. MLTA tidak semestinya semua pampasan terus kepada keluarga."},
+"现金 / 退保价值":{en:"Cash / surrender value",ms:"Nilai tunai / serahan"},
+"不能只凭 MRTA / MLTA 名称判断。按产品披露文件核对是否有退保或到期利益、哪些保证、哪些不保证。":{en:"The name MRTA or MLTA does not tell you. Check the product disclosure sheet for surrender or maturity benefits, and which parts are guaranteed.",ms:"Nama MRTA atau MLTA saja tidak cukup. Semak helaian pendedahan produk untuk manfaat serahan atau matang, dan bahagian yang dijamin."},
+"转贷或提前还清":{en:"Refinancing or paying off early",ms:"Refinance atau bayar habis awal",zh:"Refinance 或提早还清"},
+"先问清续保、取消、转让及退保规则；不要假设保障自动跟随新贷款。":{en:"Ask about renewal, cancellation, transfer and surrender rules first. Do not assume the cover moves to your new loan.",ms:"Tanya dulu peraturan pembaharuan, pembatalan, pindahan dan serahan. Jangan anggap perlindungan ikut loan baru secara automatik.",zh:"先问清楚续保、取消、转让和退保规则；不要以为保障会自动跟去新 Loan。"},
+"同一保额、同一保障期，再一起核对总保费、TPD 限制及银行要求。没有一种名称，能直接代表最适合你。":{en:"Compare at the same sum covered and term, then check total premium, TPD limits and the bank's requirements. No product name alone tells you which suits you.",ms:"Bandingkan pada jumlah dan tempoh yang sama, kemudian semak jumlah premium, had TPD dan syarat bank. Nama produk saja tidak menunjukkan mana yang sesuai."},
+"资料来源与说明":{en:"Sources and notes",ms:"Sumber dan nota"},
+"以上为一般教育说明，并非指定产品报价或投保建议。以保险公司的产品披露文件、利益说明及保单条款为准。资料核对日期：2026年10月10日。":{en:"General education only, not a quote or advice for any product. The insurer's disclosure sheet, benefit illustration and policy terms prevail. Checked on 10 October 2026.",ms:"Pendidikan umum sahaja, bukan sebut harga atau nasihat produk. Helaian pendedahan, ilustrasi manfaat dan terma polisi penanggung insurans yang terpakai. Disemak pada 10 Oktober 2026."},
+"AmBank · MLTA 产品例子":{en:"AmBank · MLTA product example",ms:"AmBank · contoh produk MLTA"},
+"来源链接仅供阅读，不表示本站与所列机构有代理或合作关系。":{en:"Links are for reading only and do not mean this site is an agent or partner of these institutions.",ms:"Pautan untuk bacaan sahaja dan tidak bermaksud laman ini ejen atau rakan institusi tersebut."},
+"真实案例 · Case stories":{en:"Case stories",ms:"Kisah kes sebenar",zh:"真实 Case · Case stories"},
+"每个情况，都有自己的考量。":{en:"Every situation has its own considerations.",ms:"Setiap situasi ada pertimbangannya sendiri."},
+"房":{en:"H",ms:"R"},"转":{en:"R",ms:"R",zh:"R"},"估":{en:"V",ms:"N"},"伴":{en:"+",ms:"+"},
+"对贷款顾问、保险顾问这份工作有兴趣？欢迎认识我们的团队，一起成长。":{en:"Interested in working as a loan or insurance adviser? Get to know the team and grow with us.",ms:"Berminat jadi penasihat loan atau insurans? Kenali pasukan kami dan berkembang bersama.",zh:"对做 Loan 顾问、保险顾问有兴趣？欢迎认识我们的团队，一起成长。"},
+"适合：想加入团队、了解机会的人":{en:"For: people interested in joining the team",ms:"Untuk: yang berminat menyertai pasukan"},
+"想了解 MLTA 和 MRTA？我会按具体保单比较保额、保障期、保费及条款；现金价值与受益安排以产品文件为准。":{en:"Want to understand MLTA and MRTA? I compare the actual policies: sum covered, term, premium and terms. Cash value and beneficiary arrangements follow the product documents.",ms:"Nak faham MLTA dan MRTA? Saya bandingkan polisi sebenar: jumlah, tempoh, premium dan terma. Nilai tunai dan penerima ikut dokumen produk."},
+"适合：正在申请房贷、想清楚保险选择的人":{en:"For: people applying for a home loan who want to get the insurance right",ms:"Untuk: yang sedang mohon loan rumah dan nak pilih insurans dengan betul",zh:"适合：正在申请 Loan、想搞清楚保险怎么选的人"},
+"大部分人来找我的时候，其实也还没想清楚要办哪一个。没关系，把你的情况告诉我，我帮你理清楚方向。":{en:"Most people who come to me haven't decided what they need yet. That's fine. Tell me your situation and I'll help you work out the direction.",ms:"Ramai yang datang belum pasti apa yang mereka perlukan. Tak apa. Ceritakan situasi anda, saya bantu cari hala tuju."},
+"Before you apply · 申请前":{en:"Before you apply",ms:"Sebelum memohon"},
+"先把这三件事想清楚":{en:"Think these three through first",ms:"Fikirkan tiga perkara ini dulu"},
+"① 每月供款是否在预算内？":{en:"① Is the monthly instalment within budget?",ms:"① Ansuran bulanan dalam bajet?"},
+"② 总利息与前期费用是多少？":{en:"② What are the total interest and upfront costs?",ms:"② Berapa jumlah faedah dan kos awal?"},
+"③ 锁定期、提前还款及保险条款是否合适？":{en:"③ Do the lock-in, early repayment and insurance terms suit you?",ms:"③ Sesuaikah lock-in, bayaran awal dan terma insurans?",zh:"③ Lock-in、提早还款和保险条款合不合适？"},
+"回到贷款比较 →":{en:"Back to the loan comparison →",ms:"Kembali ke perbandingan loan →"},
+"可以先聊需求，再按具体情况准备文件。":{en:"Start with a chat about what you need; documents come later, based on your case.",ms:"Mula dengan berbual tentang keperluan anda; dokumen kemudian, ikut kes anda."},
+"为什么选择我们":{en:"Why work with me",ms:"Kenapa pilih saya"},
+"流程透明，进度可查":{en:"A clear process you can track",ms:"Proses telus, kemajuan boleh disemak"},
+"全程走 Loan Connect 官方系统":{en:"Every case runs through the Loan Connect system",ms:"Setiap kes melalui sistem Loan Connect"},
+"进度有记录，随时可查询。":{en:"Progress is recorded and you can check it any time.",ms:"Kemajuan direkod dan boleh disemak bila-bila masa."},
+"WhatsApp沟通全程留痕":{en:"Everything in writing on WhatsApp",ms:"Semua bertulis di WhatsApp"},
+"白纸黑字，不是口头说说。":{en:"In black and white, not just verbal promises.",ms:"Hitam putih, bukan janji mulut."},
+"办理流程 Process":{en:"Process",ms:"Proses"},
+"申请中":{en:"In progress",ms:"Dalam proses"},
+"咨询与评估 — 了解你的情况，理清需要哪个方案":{en:"Consult and assess — understand your situation and what you need",ms:"Rundingan dan penilaian — faham situasi dan keperluan anda"},
+"方案规划 — 比较银行/贷款产品，确认最合适的选项":{en:"Plan — compare banks and loan products, pick the best fit",ms:"Rancang — bandingkan bank dan produk loan, pilih yang paling sesuai",zh:"方案规划 — 比较 Bank 和 Loan 配套，选最适合的"},
+"文件准备与系统提交 — 通过 Loan Connect 正式提交":{en:"Documents and submission — submitted through Loan Connect",ms:"Dokumen dan penghantaran — dihantar melalui Loan Connect"},
+"审核跟进 — 全程跟进银行/机构审批进度":{en:"Follow-up — I follow the bank's review until a decision",ms:"Susulan — saya ikuti semakan bank sehingga keputusan",zh:"审批跟进 — 一路跟进 Bank 审批"},
+"批准与完成 — 确认条款，完成签约":{en:"Approval and completion — confirm terms and sign",ms:"Kelulusan dan selesai — sahkan terma dan tandatangan",zh:"Approve 与完成 — 确认条件，签 LO"},
+"内容分享 Content":{en:"Content",ms:"Kandungan"},
+"平时也在Instagram分享房贷知识":{en:"I share home loan tips on Instagram",ms:"Saya kongsi tip loan rumah di Instagram",zh:"平时也在 Instagram 分享 Loan 知识"},
+"不只是等你来问，我平时就在整理这些内容 — 可以先看看，了解我讲解事情的方式适不适合你。":{en:"Have a look first to see whether the way I explain things suits you.",ms:"Lihat dulu untuk tahu sama ada cara saya terangkan sesuai dengan anda."},
+"DSR 超过多少，银行会拒你？":{en:"How high a DSR will a bank reject?",ms:"DSR berapa tinggi bank akan tolak?",zh:"DSR 超过多少，Bank 会 reject 你？"},
+"MLTA vs MRTA，差别在哪？":{en:"MLTA vs MRTA: what's the difference?",ms:"MLTA vs MRTA: apa bezanya?"},
+"买房要存多少钱？一张表看懂":{en:"How much to save before buying? One table",ms:"Berapa perlu simpan sebelum beli rumah? Satu jadual",zh:"买屋要存多少钱？一张表看懂"},
+"CTOS 和 CCRIS 是什么？":{en:"What are CTOS and CCRIS?",ms:"Apa itu CTOS dan CCRIS?"},
+"Instagram 看更多 →":{en:"More on Instagram →",ms:"Lagi di Instagram →"},
+"Facebook 看更多 →":{en:"More on Facebook →",ms:"Lagi di Facebook →"},
+"小红书 RedNote 看更多 →":{en:"More on RedNote →",ms:"Lagi di RedNote →"},
+"你可能想先问。":{en:"Questions you might have.",ms:"Soalan yang mungkin anda ada."},
+"先了解流程，再决定下一步。":{en:"Understand the process first, then decide the next step.",ms:"Faham proses dulu, kemudian tentukan langkah seterusnya."},
+"还没选好房子，可以先咨询吗？":{en:"Can I ask before I've chosen a property?",ms:"Boleh tanya sebelum pilih rumah?",zh:"还没选好屋子，可以先问吗？"},
+"可以先聊预算、预期月供和准备方向。计算器只是估算；实际可贷额度需要结合文件和银行审核。":{en:"Yes. We can talk about budget, expected instalments and how to prepare. The calculator is an estimate; how much you can borrow depends on your documents and the bank's review.",ms:"Boleh. Kita boleh bincang bajet, anggaran ansuran dan persediaan. Kalkulator hanya anggaran; jumlah sebenar bergantung pada dokumen dan semakan bank."},
+"现在需要上传身份证或银行月结单吗？":{en:"Do I need to upload my IC or bank statements now?",ms:"Perlu muat naik IC atau penyata bank sekarang?",zh:"现在需要上传 IC 或 Bank statement 吗？"},
+"不需要。初步咨询只需称呼、联系方式和想了解的项目。需要进一步评估时，再与 Michael 确认文件清单及提交方式。":{en:"No. A first chat needs only your name, contact and what you want to know. If we go further, Michael confirms the document list and how to send them.",ms:"Tidak. Perbualan awal hanya perlu nama, nombor dan apa yang anda nak tahu. Kalau teruskan, Michael akan sahkan senarai dokumen dan cara hantar."},
+"较低月供，就代表贷款更便宜吗？":{en:"Does a lower instalment mean a cheaper loan?",ms:"Ansuran lebih rendah bermaksud loan lebih murah?"},
+"不一定。延长年限可能降低月供但增加总利息；转贷还需计算前期费用与原贷款的相关成本。":{en:"Not always. A longer term can lower the instalment but raise total interest. For a refinance, upfront costs and the old loan's costs count too.",ms:"Tidak semestinya. Tempoh lebih panjang boleh kurangkan ansuran tapi tambah jumlah faedah. Untuk refinance, kos awal dan kos loan lama juga dikira.",zh:"不一定。年限拉长月供会低，但总利息可能更多；Refinance 还要算前期费用和旧 Loan 的成本。"},
+"填完表格后，Michael 就会收到吗？":{en:"Does Michael receive the form once I fill it in?",ms:"Adakah Michael terima borang selepas saya isi?"},
+"你还需要在打开的 WhatsApp 内按发送。本站不会自动保存或提交表格内容，也不会自动发送消息。":{en:"You still need to press send in WhatsApp. This site does not save or submit the form, and sends nothing on its own.",ms:"Anda masih perlu tekan hantar dalam WhatsApp. Laman ini tidak simpan atau hantar borang, dan tidak hantar apa-apa sendiri."},
+"OWNLLY 社区 Community":{en:"OWNLLY COMMUNITY",ms:"KOMUNITI OWNLLY"},
+"加入 Ownlly 社区":{en:"Join the Ownlly community",ms:"Sertai komuniti Ownlly"},
+"真实案例、新手提问、看房心得、防骗提醒。用 Google 登录，免费，不用填表。":{en:"Real cases, beginner questions, property viewing notes and scam alerts. Sign in with Google, free, no forms.",ms:"Kes sebenar, soalan pemula, catatan lihat rumah dan amaran scam. Log masuk dengan Google, percuma, tiada borang.",zh:"真实 Case、新手发问、看屋心得、防骗提醒。用 Google 登入，免费，不用填表。"},
+"Real cases, beginner questions and scam alerts. Sign in with Google, free.":{zh:"Real cases, beginner questions and scam alerts. Sign in with Google, free.",en:" ",ms:" "},
+"加入 Ownlly ↗":{en:"Join Ownlly ↗",ms:"Sertai Ownlly ↗"},
+"手机扫码加入 · Scan to join":{en:"Scan to join",ms:"Imbas untuk sertai",zh:"手机 Scan 加入"},
+"© 富二贷 · Michael Liang":{en:"© Fuerdai 富二贷 · Michael Liang",ms:"© Fuerdai 富二贷 · Michael Liang"},
+"富二贷 · Michael Liang":{en:"Fuerdai 富二贷 · Michael Liang",ms:"Fuerdai 富二贷 · Michael Liang"},
+"隐私政策":{en:"Privacy",ms:"Privasi"},
+"使用条款":{en:"Terms",ms:"Terma"},
+"电邮":{en:"Email",ms:"E-mel"},
+"本网站提供一般资讯与估算工具，并非贷款批准、利率承诺或投资建议。所有贷款与保险的条款、利率、费用及批准结果，以各银行与保险公司的正式文件为准。我们不收取任何前期费用。":{en:"This site offers general information and estimation tools. It is not a loan approval, a rate promise or investment advice. All loan and insurance terms, rates, fees and approvals are as stated in each bank's and insurer's official documents. No upfront fees are charged.",ms:"Laman ini menyediakan maklumat umum dan alat anggaran. Ia bukan kelulusan loan, janji kadar atau nasihat pelaburan. Semua terma, kadar, yuran dan kelulusan loan dan insurans adalah seperti dalam dokumen rasmi bank dan penanggung insurans. Tiada yuran pendahuluan dikenakan."},
+"← 返回服务项目":{en:"← Back to services",ms:"← Kembali ke perkhidmatan"},
+"服务详情 Service":{en:"Service",ms:"Perkhidmatan"},
+"买新房或二手房需要贷款？从选择合适的银行、计算DSR、准备文件到最终批准，整个流程我都会陪你走一遍，不会丢给你一个人处理。":{en:"Need a loan for a new or subsale home? From choosing the bank and working out your DSR to documents and approval, I walk you through the whole process.",ms:"Perlu loan untuk rumah baru atau subsale? Dari pilih bank dan kira DSR hingga dokumen dan kelulusan, saya bantu sepanjang proses.",zh:"买新屋或二手屋要 Loan？从选 Bank、算 DSR、准备文件到 Approve，整个过程我陪你走，不会丢你一个人。"},
+"了解你的收入与需求":{en:"Understand your income and needs",ms:"Faham pendapatan dan keperluan anda"},
+"清楚你的预算、DSR空间，理清适合的贷款额度。":{en:"Your budget, DSR room and a suitable loan amount.",ms:"Bajet, ruang DSR dan jumlah loan yang sesuai.",zh:"清楚你的预算、DSR 空间，算出适合的 Loan 额度。"},
+"比较银行方案":{en:"Compare bank offers",ms:"Bandingkan tawaran bank"},
+"从多间银行中挑出利率、条件最合适的一个。":{en:"Pick the bank with the best rate and terms for you.",ms:"Pilih bank dengan kadar dan terma terbaik untuk anda.",zh:"从几家 Bank 里挑利率、条件最适合的。"},
+"准备文件，正式提交":{en:"Prepare documents and submit",ms:"Sedia dokumen dan hantar"},
+"通过 Loan Connect 系统提交，进度可查询。":{en:"Submitted through Loan Connect, with trackable progress.",ms:"Dihantar melalui Loan Connect, kemajuan boleh disemak."},
+"跟进至批准放款":{en:"Follow up to approval and disbursement",ms:"Susulan hingga kelulusan dan pengeluaran",zh:"跟进到 Approve 和 Disburse"},
+"全程跟进银行审核，并解释结果与下一步；批准由银行决定。":{en:"I follow the bank's review and explain the result and next steps. Approval is the bank's decision.",ms:"Saya ikuti semakan bank dan terangkan keputusan serta langkah seterusnya. Kelulusan keputusan bank."},
+"填资料，开始咨询 →":{en:"Fill in your details to start →",ms:"Isi maklumat untuk mula →"},
+"利率降了、想套现、或想合并债务？转贷不是利率一降就该马上做，要先算清楚锁定期罚款、剩余年限、利率差，才知道划不划算。":{en:"Rates down, want to cash out or consolidate debt? Don't refinance just because rates dropped. Work out the lock-in penalty, remaining term and rate difference first.",ms:"Kadar turun, nak cash out atau gabung hutang? Jangan refinance hanya sebab kadar turun. Kira dulu penalti lock-in, baki tempoh dan beza kadar.",zh:"利率降了、想 Cash out、或想合并债务？不是利率一降就马上 Refinance，要先算清楚 Lock-in 罚款、剩下年限和利率差，才知道划不划算。"},
+"检查现有贷款条款":{en:"Check your current loan terms",ms:"Semak terma loan semasa",zh:"检查现有 Loan 条件"},
+"看清楚锁定期、罚款、剩余年限。":{en:"Lock-in, penalties and remaining term.",ms:"Lock-in, penalti dan baki tempoh.",zh:"看清楚 Lock-in、罚款、剩下年限。"},
+"计算实际节省":{en:"Work out the real savings",ms:"Kira penjimatan sebenar"},
+"用真实数字算出转贷后到底省多少。":{en:"Real numbers on how much you save after refinancing.",ms:"Angka sebenar berapa anda jimat selepas refinance.",zh:"用真实数字算 Refinance 之后到底省多少。"},
+"比较新银行方案":{en:"Compare new bank offers",ms:"Bandingkan tawaran bank baru"},
+"确认最适合你情况的转贷方案。":{en:"Choose the refinance offer that fits you best.",ms:"Pilih tawaran refinance yang paling sesuai.",zh:"确认最适合你的 Refinance 配套。"},
+"提交并跟进批准":{en:"Submit and follow up to approval",ms:"Hantar dan susul hingga lulus",zh:"提交并跟进到 Approve"},
+"处理文件，跟进到新贷款批准生效。":{en:"Paperwork handled until the new loan is approved and in force.",ms:"Dokumen diuruskan hingga loan baru diluluskan dan berkuat kuasa.",zh:"处理文件，跟进到新 Loan 批准生效。"},
+"公务员专属贷款，流程跟银行贷款不一样，常见卡关点也不同。我熟悉整个流程，帮你整理文件、跟进审核。":{en:"A loan only for civil servants, with a different process and different sticking points from a bank loan. I know the process and help with documents and follow-up.",ms:"Pinjaman khas penjawat awam, prosesnya berbeza daripada loan bank. Saya biasa dengan proses ini dan bantu dokumen serta susulan."},
+"确认资格与额度":{en:"Confirm eligibility and amount",ms:"Sahkan kelayakan dan jumlah"},
+"了解你的LPPSA资格与可贷额度。":{en:"Your LPPSA eligibility and how much you can borrow.",ms:"Kelayakan LPPSA dan jumlah yang boleh dipinjam."},
+"准备所需文件":{en:"Prepare the documents",ms:"Sedia dokumen"},
+"列清楚清单，一次准备齐全，避免来回补件。":{en:"A clear list so everything is ready at once, with no back-and-forth.",ms:"Senarai jelas supaya semua siap sekali gus, tiada ulang-alik."},
+"提交并跟进部门审批":{en:"Submit and follow the department's approval",ms:"Hantar dan susul kelulusan jabatan"},
+"协调 Ketua 签批与文件流程。":{en:"Coordinate the Ketua's sign-off and the paperwork.",ms:"Selaras tandatangan Ketua dan aliran dokumen."},
+"批准后安排签约":{en:"Arrange signing after approval",ms:"Atur tandatangan selepas lulus"},
+"确认条款，完成最后手续。":{en:"Confirm the terms and complete the last steps.",ms:"Sahkan terma dan selesaikan langkah akhir."},
+"我会按具体产品文件比较 MLTA 与 MRTA 的保额、保费、保障期与限制。现金价值、受益人及转让安排以保单条款为准。":{en:"I compare MLTA and MRTA from the actual product documents: sum covered, premium, term and limits. Cash value, beneficiaries and assignment follow the policy terms.",ms:"Saya bandingkan MLTA dan MRTA dari dokumen produk sebenar: jumlah, premium, tempoh dan had. Nilai tunai, penerima dan penyerahan ikut terma polisi."},
+"了解贷款金额与保障需求":{en:"Understand the loan amount and cover needed",ms:"Faham jumlah loan dan perlindungan diperlukan"},
+"确认需要多少保额、保障期。":{en:"How much cover and for how long.",ms:"Berapa perlindungan dan untuk berapa lama."},
+"比较 MLTA 与 MRTA":{en:"Compare MLTA and MRTA",ms:"Bandingkan MLTA dan MRTA"},
+"用真实数字对比两者的差别。":{en:"The difference, in real numbers.",ms:"Bezanya, dalam angka sebenar."},
+"规划保额与受益人":{en:"Plan the cover and beneficiaries",ms:"Rancang perlindungan dan penerima"},
+"确认受益人资料，避免理赔时出问题。":{en:"Get the beneficiary details right to avoid claim problems.",ms:"Pastikan maklumat penerima betul untuk elak masalah tuntutan."},
+"提交投保":{en:"Submit the application",ms:"Hantar permohonan"},
+"完成投保手续。":{en:"Complete the application.",ms:"Selesaikan permohonan."},
+"LET’S TALK · 初步咨询":{en:"LET’S TALK",ms:"JOM BERBUAL"},
+"你的下一步，":{en:"Your next step",ms:"Langkah seterusnya"},
+"从聊聊开始。":{en:"starts with a chat.",ms:"bermula dengan berbual."},
+"填好后打开 WhatsApp，确认并发送给 Michael。":{en:"Fill this in, then confirm and send it to Michael on WhatsApp.",ms:"Isi ini, kemudian sahkan dan hantar kepada Michael di WhatsApp."},
+"怎么称呼你 Name":{en:"Your name",ms:"Nama anda"},
+"想了解什么？":{en:"What would you like to know?",ms:"Apa yang anda nak tahu?"},
+"点击后会把所填资料带到 WhatsApp。你确认发送后，Michael 才会收到并用于回复本次咨询。本站不自动保存这些资料。":{en:"This carries your details into WhatsApp. Michael only receives them after you press send, and uses them to reply. This site saves nothing.",ms:"Ini membawa maklumat anda ke WhatsApp. Michael hanya terima selepas anda tekan hantar, dan gunakannya untuk membalas. Laman ini tidak simpan apa-apa."},
+"打开 WhatsApp，确认后发送 ↗":{en:"Open WhatsApp to confirm and send ↗",ms:"Buka WhatsApp untuk sahkan dan hantar ↗"},
+"暂时不需要身份证、收入或银行文件。":{en:"No IC, income or bank documents needed yet.",ms:"Belum perlu IC, pendapatan atau dokumen bank.",zh:"暂时不需要 IC、收入或 Bank 文件。"},
+"你的称呼":{en:"Your name",ms:"Nama anda"}
+  };
+  for (var x in EXTRA) { if (T[x]) { for (var f in EXTRA[x]) T[x][f] = EXTRA[x][f]; } else T[x] = EXTRA[x]; }
+  var TITLES = {zh:"Michael Liang · 富二贷 | 房贷与 Refinance", en:"Michael Liang · Fuerdai 富二贷 | Home Loans & Refinancing", ms:"Michael Liang · Fuerdai 富二贷 | Loan Rumah & Refinance"};
+
   var LANGS = ['zh', 'en', 'ms'];
-  var cur = localStorage.getItem('pms.lang') || 'zh';
-  // only the main sections are translated; the rest stays Chinese on purpose
-  var SCOPE = '.nav-inner, section.hero, section.strip, .contact-dock, #tabbar, #compare, #protection, .consult-band, #services, #contact';
+  var cur = localStorage.getItem('pms.lang') || 'en';   // English is the main language (13 Dec 2026)
+  // the whole page is translated; the HTML text is the Chinese source and the dictionary key
+  var SCOPE = '.skip-link, .announce, .nav-inner, section.hero, section.strip, .contact-dock, #tabbar, #compare, #protection, .consult-band, #services, #contact, #real-cases, .trust, #content, #faq, #community, footer.site, .svc-page, #quick-contact, .quick-panel, [id^="page-"], [id^="quick-"]';
 
   function translateNode(node, lang) {
     var raw = node.nodeValue;
@@ -208,7 +362,9 @@
     var src = node.__zh.replace(/\s+/g, ' ').trim();
     var e = T[src];
     if (!e) return;
-    node.nodeValue = (lang === 'zh' || !e[lang]) ? node.__zh : node.__zh.replace(src, e[lang]);
+    // an entry may carry zh: a Malaysian-Chinese wording that replaces the source text
+    var out = lang === 'zh' ? e.zh : e[lang];
+    node.nodeValue = out ? node.__zh.replace(src, out) : node.__zh;
   }
   function walk(root, lang) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -218,12 +374,14 @@
     root.querySelectorAll('[placeholder]').forEach(function (el) {
       if (!el.dataset.phZh) el.dataset.phZh = el.getAttribute('placeholder');
       var e = T[el.dataset.phZh];
-      el.setAttribute('placeholder', (lang === 'zh' || !e || !e[lang]) ? el.dataset.phZh : e[lang]);
+      var ph = e && (lang === 'zh' ? e.zh : e[lang]);
+      el.setAttribute('placeholder', ph || el.dataset.phZh);
     });
   }
   function apply(lang) {
     document.querySelectorAll(SCOPE).forEach(function (r) { walk(r, lang); });
     document.documentElement.lang = lang === 'zh' ? 'zh-Hans-MY' : (lang === 'ms' ? 'ms-MY' : 'en-MY');
+    if (TITLES[lang]) document.title = TITLES[lang];
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       b.classList.toggle('is-on', b.dataset.lang === lang);
     });
