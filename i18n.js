@@ -212,6 +212,13 @@
 "示例利率不是银行报价。按每月等额本息、利率全期不变计算，不含律师费、估价费、印花税、保险、锁定期罚款及其他费用；未模拟每日计息、额外还款或浮动利率。年限较长可降低月供，但可能增加总利息。转贷请填现有剩余本金及剩余年限；此工具不计算套现或转贷回本期。":{zh:"示例利率不是银行报价。按每月同样供款、利率全期不变计算，不包括 Lawyer fee、Valuation fee、印花税、保险、Lock-in 罚款和其他费用；没有模拟每日计息、额外还款或浮动利率。年限拉长月供会低一点，但总利息可能更多。Refinance 请填现在剩下的本金和年限；这个工具不算 Cash out 或回本期。"},
 
 "此表格不会在本站提交或保存。点击后会将所填内容带到 WhatsApp，由你确认发送给 Michael。月收入可留空；初步咨询无需提供身份证或银行文件。":{zh:"此表格不会在本站提交或保存。点击后会将所填内容带到 WhatsApp，由你确认发送给 Michael。月收入可留空；初步咨询无需提供IC或Bank 文件。"},
+"装":{en:"R",ms:"U"},
+"装修工程":{en:"Renovation",ms:"Ubah suai rumah"},
+"Family-run · 家族经营":{en:"Family-run, with my brother and father",ms:"Perniagaan keluarga, bersama abang dan ayah saya",zh:"家族经营 · Family-run"},
+"拿了钥匙要装修？我和家人一起做装修：木工（衣橱、柜台）、电工（灯位、插座）、到整间屋的翻新。贷款和装修可以一起规划，预算更清楚。":{en:"Got the keys and need renovation? My family and I do the work ourselves: carpentry (wardrobes, counters), electrical (lighting and power points) and full-home renovation. Planning the loan and the renovation together keeps the budget clear.",ms:"Dah dapat kunci dan nak ubah suai? Saya dan keluarga buat sendiri: kerja kayu (almari, kaunter), elektrik (titik lampu dan soket) hingga ubah suai satu rumah. Rancang loan dan renovation sekali, bajet lebih jelas.",zh:"拿了锁匙要装修？我和家人自己做：木工（Wardrobe、柜台）、电工（灯位、插座）、到整间屋 Renovation。Loan 和装修一起规划，预算更清楚。"},
+"适合：刚拿钥匙、想翻新旧屋的人":{en:"For: new key handovers and older homes due a makeover",ms:"Untuk: baru dapat kunci atau rumah lama yang nak diubah suai",zh:"适合：刚拿锁匙、想翻新旧屋的人"},
+"问问装修 →":{en:"Ask about renovation →",ms:"Tanya tentang renovation →"},
+"装修 Renovation":{en:"Renovation",ms:"Ubah suai (Renovation)"},
 "跳到主要内容":{en:"Skip to main content",ms:"Langkau ke kandungan utama"},
 "中文":{en:"中文",ms:"中文"},
 "加入 Ownlly 社区 · 真实案例、新手提问、防骗提醒 ↓":{en:"Join the Ownlly community · real cases, beginner questions, scam alerts ↓",ms:"Sertai komuniti Ownlly · kes sebenar, soalan pemula, amaran scam ↓",zh:"加入 Ownlly 社区 · 真实 Case、新手发问、防骗提醒 ↓"},

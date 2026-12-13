@@ -68,8 +68,13 @@
     panels.forEach(function (p) { p.hidden = p.dataset.tabPanel !== name; });
     try { history.replaceState(null, '', '#' + name); } catch (e) {}
     if (scroll) {
-      var top = bar.getBoundingClientRect().top + window.pageYOffset - 70;
-      window.scrollTo({ top: top, behavior: 'smooth' });
+      // Measure the opened panel, not the tab bar: the bar is sticky, so once you have scrolled
+      // down it reports its stuck position and the page never scrolled back up (13 Dec 2026).
+      var panel = panels.filter(function (p) { return !p.hidden; })[0];
+      var head = document.querySelector('header.nav');
+      var offset = (head ? head.getBoundingClientRect().height : 70) + bar.getBoundingClientRect().height + 8;
+      var top = (panel || bar).getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     }
   }
   bar.addEventListener('click', function (e) {
@@ -88,6 +93,17 @@
     if (name === 'content') name = 'trust';
     activate(name || 'compare', true);
   };
+  // Plain in-page links (#compare, #protection, #contact, header links...) point at panels that
+  // may be hidden; open the tab instead of letting the browser jump nowhere (13 Dec 2026).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || a.hasAttribute('data-lead')) return;
+    var name = a.getAttribute('href').slice(1);
+    if (name === 'content') name = 'trust';
+    if (!btns.some(function (b) { return b.dataset.tab === name; })) return;
+    e.preventDefault();
+    window.showHome('#' + name);
+  });
   var initial = (location.hash || '').replace('#', '');
   activate(initial === 'content' ? 'trust' : initial, false);
 })();

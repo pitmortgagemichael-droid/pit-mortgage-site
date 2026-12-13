@@ -191,3 +191,11 @@ footer.site .footer-inner,footer.site .footer-inner > div{ color:#bdb6aa !import
 /* the tab bar already gives these links; drop them where the top bar gets crowded */
 header.nav nav.links a{ white-space:nowrap; }
 @media (max-width:1100px){ header.nav nav.links{ display:none !important; } }
+/* renovation card: the supplemental family business, marked apart from the loan services */
+.svc-reno{ background:linear-gradient(160deg,var(--surface) 55%,#f3e4d6) !important; }
+.svc-reno .svc-icon{ background:var(--night); color:var(--ember); border-color:var(--night) !important; }
+/* touch screens keep :hover after a tap, so dark-frame links need dark hovers (13 Dec 2026) */
+.dock-calc{ padding:10px 14px; border-radius:999px; }
+.dock-calc:hover,.dock-calc:focus,.dock-calc:active{ background:#ffffff14 !important; color:#fff !important; }
+footer.site .footer-socials a:hover,footer.site .footer-socials a:focus{ background:#ffffff14 !important; color:#fff !important; }
+@media (hover:none){ .dock-calc:hover{ background:transparent !important; } }
