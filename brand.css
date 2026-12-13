@@ -199,3 +199,21 @@ header.nav nav.links a{ white-space:nowrap; }
 .dock-calc:hover,.dock-calc:focus,.dock-calc:active{ background:#ffffff14 !important; color:#fff !important; }
 footer.site .footer-socials a:hover,footer.site .footer-socials a:focus{ background:#ffffff14 !important; color:#fff !important; }
 @media (hover:none){ .dock-calc:hover{ background:transparent !important; } }
+/* ── result proof: numbers first, story underneath ── */
+#real-cases .block-sub{ margin-top:6px; }
+.case-card{ border-left:0 !important; overflow:hidden; padding-top:0 !important; }
+.proof-stats{ display:grid; grid-template-columns:repeat(4,1fr); margin:0 -32px 18px; background:var(--night); color:var(--cream); }
+.proof-stat{ padding:22px 18px 18px; border-right:1px solid var(--night-line); }
+.proof-stat:last-child{ border-right:0; }
+.proof-stat strong{ display:block; font-family:var(--display); font-size:2.6rem; line-height:1; color:var(--ember); }
+.proof-stat span{ display:block; margin-top:6px; font-size:.78rem; letter-spacing:.04em; color:#cfc8bc !important; opacity:1 !important; }
+.case-result{ display:none; }
+@media (max-width:760px){
+  .proof-stats{ grid-template-columns:repeat(2,1fr); margin:0 -20px 16px; }
+  .proof-stat:nth-child(2){ border-right:0; }
+  .proof-stat:nth-child(-n+2){ border-bottom:1px solid var(--night-line); }
+  .proof-stat strong{ font-size:2.2rem; }
+}
+/* "hidden" must win over card display styles */
+[hidden]{ display:none !important; }
+.contact-dock strong{ white-space:nowrap; }

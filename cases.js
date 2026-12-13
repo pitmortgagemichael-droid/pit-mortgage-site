@@ -25,7 +25,14 @@ const pitCaseStories = [
       zh: '两家 Bank 在两天内先后批了 90% Loan（大约 RM 55 万），夫妻可以自己选比较适合的配套。',
       ms: 'Dua bank meluluskan loan 90% (kira-kira RM 550k) dalam tempoh dua hari, jadi pasangan itu boleh pilih tawaran yang paling sesuai.'
     },
-    date: { en: 'October 2026', zh: '2026 年 10 月', ms: 'Oktober 2026' }
+    date: { en: 'October 2026', zh: '2026 年 10 月', ms: 'Oktober 2026' },
+    // headline numbers for the proof card; each is checked against the case remarks
+    stats: [
+      { value: '90%', label: { en: 'loan approved', zh: 'Loan 批到', ms: 'loan diluluskan' } },
+      { value: '2', label: { en: 'banks said yes', zh: '家 Bank approve', ms: 'bank lulus' } },
+      { value: '2', label: { en: 'days apart', zh: '天内先后批', ms: 'hari selang' } },
+      { value: '1', label: { en: 'rejection turned around', zh: '次 reject 之后', ms: 'penolakan sebelum itu' } }
+    ]
   }
 ];
 (function () {
@@ -52,6 +59,16 @@ const pitCaseStories = [
         var img = document.createElement('img');
         img.src = story.image; img.alt = pick(story.imageAlt, l); img.loading = 'lazy';
         article.appendChild(img);
+      }
+      if (story.stats && story.stats.length) {
+        var row = document.createElement('div'); row.className = 'proof-stats';
+        story.stats.forEach(function (st) {
+          var c = document.createElement('div'); c.className = 'proof-stat';
+          var v = document.createElement('strong'); v.textContent = st.value;
+          var t = document.createElement('span'); t.textContent = pick(st.label, l);
+          c.appendChild(v); c.appendChild(t); row.appendChild(c);
+        });
+        article.appendChild(row);
       }
       if (story.result) { var b = document.createElement('p'); b.className = 'case-result'; b.textContent = pick(story.result, l); article.appendChild(b); }
       var h = document.createElement('h3'); h.textContent = pick(story.title, l); article.appendChild(h);
