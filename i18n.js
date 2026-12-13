@@ -236,7 +236,7 @@
 "以上为一般教育说明，并非指定产品报价或投保建议。以保险公司的产品披露文件、利益说明及保单条款为准。资料核对日期：2026年10月10日。":{en:"General education only, not a quote or advice for any product. The insurer's disclosure sheet, benefit illustration and policy terms prevail. Checked on 10 October 2026.",ms:"Pendidikan umum sahaja, bukan sebut harga atau nasihat produk. Helaian pendedahan, ilustrasi manfaat dan terma polisi penanggung insurans yang terpakai. Disemak pada 10 Oktober 2026."},
 "AmBank · MLTA 产品例子":{en:"AmBank · MLTA product example",ms:"AmBank · contoh produk MLTA"},
 "来源链接仅供阅读，不表示本站与所列机构有代理或合作关系。":{en:"Links are for reading only and do not mean this site is an agent or partner of these institutions.",ms:"Pautan untuk bacaan sahaja dan tidak bermaksud laman ini ejen atau rakan institusi tersebut."},
-"真实案例 · Case stories":{en:"Case stories",ms:"Kisah kes sebenar",zh:"真实 Case · Case stories"},
+"真实案例 · Case stories":{en:"Case stories",ms:"Kisah kes sebenar",zh:"真实 Case"},
 "每个情况，都有自己的考量。":{en:"Every situation has its own considerations.",ms:"Setiap situasi ada pertimbangannya sendiri."},
 "房":{en:"H",ms:"R"},"转":{en:"R",ms:"R",zh:"R"},"估":{en:"V",ms:"N"},"伴":{en:"+",ms:"+"},
 "对贷款顾问、保险顾问这份工作有兴趣？欢迎认识我们的团队，一起成长。":{en:"Interested in working as a loan or insurance adviser? Get to know the team and grow with us.",ms:"Berminat jadi penasihat loan atau insurans? Kenali pasukan kami dan berkembang bersama.",zh:"对做 Loan 顾问、保险顾问有兴趣？欢迎认识我们的团队，一起成长。"},

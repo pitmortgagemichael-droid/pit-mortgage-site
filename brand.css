@@ -176,3 +176,18 @@ footer.site .footer-inner,footer.site .footer-inner > div{ color:#bdb6aa !import
 .fx-sound:hover{ color:#fff; border-color:var(--gold); }
 .fx-sound[aria-pressed="false"]{ color:#7d766b; }
 @media (prefers-reduced-motion:reduce){ .fx-ripple{ display:none } }
+
+/* ── case stories ── */
+#real-cases #case-list{ grid-template-columns:minmax(0,820px); }
+.case-card{ position:relative; padding:30px 32px; gap:12px; border-left:4px solid var(--gold) !important; }
+.case-card h3{ font-family:var(--display); font-size:1.35rem; line-height:1.3; margin:0; }
+.case-result{ align-self:flex-start; margin:0; padding:5px 12px; border-radius:999px; background:var(--night); color:var(--ember) !important;
+  font-weight:700; font-size:.8rem; letter-spacing:.06em; opacity:1 !important; }
+.case-row{ flex:0 0 auto !important; margin:0; line-height:1.65; }
+.case-row strong{ display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-strong); margin-bottom:2px; }
+.case-outcome{ color:var(--paper) !important; opacity:1 !important; font-weight:500; }
+.case-date{ flex:0 0 auto !important; margin:4px 0 0; font-size:.82rem; color:var(--muted) !important; }
+@media (max-width:760px){ .case-card{ padding:24px 20px; } }
+/* the tab bar already gives these links; drop them where the top bar gets crowded */
+header.nav nav.links a{ white-space:nowrap; }
+@media (max-width:1100px){ header.nav nav.links{ display:none !important; } }

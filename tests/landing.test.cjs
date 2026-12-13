@@ -31,7 +31,7 @@ test('nav, hero, and dock open the exact public number without invoking a form',
  }
  assert.match(html, /<dialog id="quick-contact"/);
  assert.match(html, /href="professional\.css\?v=20261203-landing"/);
- assert.match(html, /src="i18n\.js\?v=20261213-en"/);
+ assert.match(html, /src="i18n\.js\?v=20261213-en2"/);
 });
 test('switching to English and BM translates the headline and sticky CTA, then restores Chinese', () => {
  const vm = require('node:vm');
