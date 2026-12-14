@@ -58,7 +58,7 @@
   var btns = [].slice.call(bar.querySelectorAll('.tab-btn'));
   var panels = [].slice.call(document.querySelectorAll('[data-tab-panel]'));
 
-  function activate(name, scroll) {
+  function activate(name, scroll, writeHash) {
     if (!btns.some(function (b) { return b.dataset.tab === name; })) name = 'compare';
     btns.forEach(function (b) {
       var on = b.dataset.tab === name;
@@ -66,7 +66,10 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     panels.forEach(function (p) { p.hidden = p.dataset.tabPanel !== name; });
-    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+    /* Only stamp the URL when the visitor actually pressed a tab. The page used to write
+       #compare on every load, so the address in a saved tab or on the Home Screen carried an
+       anchor to the calculator and Safari jumped there on the next open (15 Dec 2026). */
+    if (writeHash) { try { history.replaceState(null, '', '#' + name); } catch (e) {} }
     if (scroll) {
       // Measure the opened panel, not the tab bar: the bar is sticky, so once you have scrolled
       // down it reports its stuck position and the page never scrolled back up (13 Dec 2026).
@@ -79,7 +82,7 @@
   }
   bar.addEventListener('click', function (e) {
     var b = e.target.closest('.tab-btn');
-    if (b) activate(b.dataset.tab, true);
+    if (b) activate(b.dataset.tab, true, true);
   });
   // the header links and any in-page anchor should switch tabs, not jump
   window.showHome = function (hash) {
@@ -91,7 +94,7 @@
     });
     var name = (hash || '').replace('#', '');
     if (name === 'content') name = 'trust';
-    activate(name || 'compare', true);
+    activate(name || 'compare', true, true);
   };
   // Plain in-page links (#compare, #protection, #contact, header links...) point at panels that
   // may be hidden; open the tab instead of letting the browser jump nowhere (13 Dec 2026).
@@ -104,8 +107,25 @@
     e.preventDefault();
     window.showHome('#' + name);
   });
+  // don't let the browser drop us back where we left off; the page decides where it starts
+  if ('scrollRestoration' in history) { try { history.scrollRestoration = 'manual'; } catch (e) {} }
+
   var initial = (location.hash || '').replace('#', '');
-  activate(initial === 'content' ? 'trust' : initial, false);
+  // #compare is the default tab, so a hash saying so was almost certainly left by the old
+  // stamping bug, not by a shared link. Clear it and start at the top; a real anchor
+  // (#protection, #trust, #contact, ...) is left alone and still opens its tab.
+  if (initial === 'compare') {
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    initial = '';
+  }
+  activate(initial === 'content' ? 'trust' : initial, false, false);
+  if (!initial) {
+    window.scrollTo(0, 0);
+    // Safari positions the page after this script runs, so claim the top again on load
+    window.addEventListener('load', function () {
+      if (!location.hash) window.scrollTo(0, 0);
+    });
+  }
 })();
 
 /* 隐私政策与使用条款 — 马来西亚 PDPA 2010 要求收集个人资料前先给通知。
