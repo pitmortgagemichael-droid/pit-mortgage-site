@@ -373,7 +373,22 @@
   var TITLES = {zh:"Michael Liang · 富二贷 | 房贷与 Refinance", en:"Michael Liang · Fuerdai 富二贷 | Home Loans & Refinancing", ms:"Michael Liang · Fuerdai 富二贷 | Loan Rumah & Refinance"};
 
   var LANGS = ['zh', 'en', 'ms'];
-  var cur = localStorage.getItem('pms.lang') || 'en';   // English is the main language (13 Dec 2026)
+  /* 15 Dec 2026: open in the visitor's own language. A phone set to Bahasa Melayu
+     gets BM, one set to Chinese gets Chinese, everything else gets English — English
+     stays the fallback, not the default. The moment someone presses a language button
+     that choice is saved and wins on every later visit, detection included. */
+  function fromDevice() {
+    var list = navigator.languages && navigator.languages.length
+      ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var tag = String(list[i]).toLowerCase();
+      if (tag.indexOf('zh') === 0) return 'zh';
+      if (tag.indexOf('ms') === 0) return 'ms';   // Bahasa Melayu; 'id' is not the same market
+      if (tag.indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  }
+  var cur = localStorage.getItem('pms.lang') || fromDevice();
   // the whole page is translated; the HTML text is the Chinese source and the dictionary key
   var SCOPE = '.skip-link, .announce, .nav-inner, section.hero, section.strip, .contact-dock, #tabbar, #compare, #protection, .consult-band, #services, #contact, #real-cases, .trust, #content, #faq, #community, footer.site, .svc-page, #quick-contact, .quick-panel, [id^="page-"], [id^="quick-"]';
 
