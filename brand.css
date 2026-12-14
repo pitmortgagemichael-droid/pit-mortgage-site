@@ -212,8 +212,28 @@ footer.site .footer-socials a:hover,footer.site .footer-socials a:focus{ backgro
   .proof-stats{ grid-template-columns:repeat(2,1fr); margin:0 -20px 16px; }
   .proof-stat:nth-child(2){ border-right:0; }
   .proof-stat:nth-child(-n+2){ border-bottom:1px solid var(--night-line); }
-  .proof-stat strong{ font-size:2.2rem; }
+  .proof-stat strong{ font-size:clamp(1.5rem, 7vw, 2.2rem); white-space:nowrap; }
 }
 /* "hidden" must win over card display styles */
 [hidden]{ display:none !important; }
 .contact-dock strong{ white-space:nowrap; }
+
+/* ── result proof: one case at a time, tabs on top, moves on by itself ── */
+.case-tabs{ display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+.case-tab{ position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:8px;
+  padding:9px 16px; border:1px solid var(--line); border-radius:999px; background:transparent;
+  font:inherit; font-size:.88rem; line-height:1.2; color:var(--muted); cursor:pointer;
+  transition:background .22s ease, color .22s ease, border-color .22s ease; }
+.case-tab i{ font-style:normal; font-family:var(--display); font-size:.82rem; opacity:.5; }
+.case-tab:hover{ border-color:var(--ember); color:var(--ink); }
+.case-tab.is-on{ background:var(--night); border-color:var(--night); color:var(--cream); }
+.case-tab.is-on i{ color:var(--ember); opacity:1; }
+.case-tab::after{ content:''; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--ember); }
+.case-tab.is-timing::after{ animation:case-fill 9s linear forwards; }
+@keyframes case-fill{ from{ width:0 } to{ width:100% } }
+.case-stage > .case-card{ margin:0; }
+@media (max-width:760px){
+  .case-tabs{ gap:6px; margin-bottom:14px; }
+  .case-tab{ padding:8px 12px; font-size:.8rem; }
+}
+@media (prefers-reduced-motion:reduce){ .case-tab::after{ animation:none !important; } }

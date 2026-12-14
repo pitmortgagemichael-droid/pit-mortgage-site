@@ -120,33 +120,33 @@
   var MORE = {
 "服务项目 Services":{en:"Services",ms:"Perkhidmatan"},
 "我每天都在处理这些事":{en:"This is what I do every day",ms:"Ini kerja harian saya"},
-"用简单的话讲清楚每个服务在做什么、适合什么人 — 不确定自己需要哪一个也没关系，留言问我就好。":
- {en:"Plain language on what each service does and who it suits. Not sure which one you need? Just message me.",
-  ms:"Penjelasan ringkas apa setiap perkhidmatan buat dan sesuai untuk siapa. Tak pasti yang mana? Mesej saya."},
+"每个服务在做什么、适合谁。不确定需要哪一个，留言问我就好。":
+ {en:"What each service does and who it suits. Not sure which one? Just message me.",
+  ms:"Apa setiap perkhidmatan buat dan sesuai untuk siapa. Tak pasti yang mana? Mesej saya."},
 "房屋贷款":{en:"Housing Loan",ms:"Pinjaman Perumahan"},
-"买新房或二手房需要贷款，从选银行、算DSR、准备文件到批准，我帮你安排整个流程。":
- {en:"Buying new or sub-sale and need a loan. From choosing the bank and working out DSR to documents and approval, I run the whole process with you.",
-  ms:"Beli rumah baharu atau sub-sale dan perlu pinjaman. Dari pilih bank, kira DSR, sedia dokumen hingga kelulusan — saya uruskan bersama anda."},
+"选银行、算 DSR、备文件到批准，整个流程我帮你跑。":
+ {en:"Choosing the bank, working out DSR, documents, approval — I run the whole process with you.",
+  ms:"Pilih bank, kira DSR, sedia dokumen, kelulusan — saya uruskan semuanya bersama anda."},
 "适合：第一次买房 / 换房的人":{en:"For: first-time buyers and upgraders",ms:"Untuk: pembeli kali pertama atau tukar rumah"},
 "问问看 →":{en:"Ask about this →",ms:"Tanya →"},
-"利率降了、想套现、或想合并债务？我帮你算清楚现在转贷划不划算，不是利率一降就该马上做。":
- {en:"Rates dropped, or you want to cash out or consolidate. I work out whether refinancing is actually worth it now — a lower rate alone is not a reason to move.",
-  ms:"Kadar turun, atau nak cash out atau gabung hutang. Saya kira sama ada refinance berbaloi sekarang — kadar rendah sahaja bukan sebab untuk bertindak."},
+"想换低利率、套现或合并债务？先算划不划算，再决定做不做。":
+ {en:"Lower rate, cash out or consolidate? I work out whether it is worth it before you move.",
+  ms:"Kadar rendah, cash out atau gabung hutang? Saya kira dulu sama ada berbaloi."},
 "适合：已经供了几年房贷的人":{en:"For: those a few years into a mortgage",ms:"Untuk: yang sudah beberapa tahun bayar pinjaman"},
 "公务员房屋贷款 Government Loan":{en:"Government servant housing loan",ms:"Pinjaman perumahan kakitangan kerajaan"},
-"公务员专属贷款，流程跟银行贷款不一样。我熟悉常见卡关的地方，帮你整理文件、跟进审核。":
- {en:"A scheme for government servants that works differently from a bank loan. I know where it usually gets stuck, and handle the documents and follow-up.",
-  ms:"Skim khas kakitangan kerajaan, prosesnya lain dari pinjaman bank. Saya tahu di mana biasanya tersekat, dan uruskan dokumen serta susulan."},
+"公务员专属贷款，流程和银行不一样。常卡关的地方我熟。":
+ {en:"A government-servant scheme that works differently from a bank loan. I know where it gets stuck.",
+  ms:"Skim kakitangan kerajaan, prosesnya lain dari pinjaman bank. Saya tahu di mana ia tersekat."},
 "适合：公务员 / Kakitangan Kerajaan":{en:"For: government servants",ms:"Untuk: kakitangan kerajaan"},
 "房产估价协助":{en:"Property Valuation Assist",ms:"Bantuan Penilaian Hartanah"},
-"想知道手上的房子现在大概值多少？我帮你安排估价、看懂估价报告，再对照贷款额度来规划下一步。":
- {en:"Want to know roughly what your property is worth now? I arrange the valuation, walk you through the report, and line it up against your loan to plan the next step.",
-  ms:"Nak tahu nilai hartanah anda sekarang? Saya aturkan penilaian, terangkan laporannya, dan bandingkan dengan pinjaman anda untuk langkah seterusnya."},
+"房子现在值多少？安排估价、看懂报告，再对照贷款额度。":
+ {en:"What is your property worth now? I arrange the valuation, read the report with you, then line it up against your loan.",
+  ms:"Berapa nilai rumah anda sekarang? Saya aturkan penilaian, baca laporan bersama anda, dan bandingkan dengan pinjaman."},
 "适合：准备转贷、套现或卖房的人":{en:"For: those refinancing, cashing out or selling",ms:"Untuk: yang nak refinance, cash out atau jual"},
 "律师 / 室内设计转介":{en:"Lawyer & Interior Referral",ms:"Rujukan Peguam & Reka Dalaman"},
-"买卖房子要找律师处理合约，拿了钥匙要找设计师装修。我可以依你的情况给建议，介绍合作过的专业人士。":
- {en:"Buying or selling needs a lawyer for the contract; once you have the keys you need a designer. I can advise based on your case and introduce people I have worked with.",
-  ms:"Jual beli perlu peguam untuk kontrak; dapat kunci perlu pereka. Saya boleh nasihat ikut kes anda dan kenalkan orang yang saya pernah bekerjasama."},
+"合约要律师，装修要设计师。介绍我合作过的人给你。":
+ {en:"The contract needs a lawyer, the renovation needs a designer. I introduce people I have worked with.",
+  ms:"Kontrak perlu peguam, ubah suai perlu pereka. Saya kenalkan orang yang saya pernah bekerjasama."},
 "适合：需要律师或装修设计的人":{en:"For: anyone needing a lawyer or a designer",ms:"Untuk: sesiapa perlukan peguam atau pereka"},
 "加入我们":{en:"Join Us",ms:"Sertai Kami"},
 "MLTA 房贷保险":{en:"MLTA Mortgage Insurance",ms:"Insurans Pinjaman MLTA"},
@@ -212,10 +212,9 @@
 "示例利率不是银行报价。按每月等额本息、利率全期不变计算，不含律师费、估价费、印花税、保险、锁定期罚款及其他费用；未模拟每日计息、额外还款或浮动利率。年限较长可降低月供，但可能增加总利息。转贷请填现有剩余本金及剩余年限；此工具不计算套现或转贷回本期。":{zh:"示例利率不是银行报价。按每月同样供款、利率全期不变计算，不包括 Lawyer fee、Valuation fee、印花税、保险、Lock-in 罚款和其他费用；没有模拟每日计息、额外还款或浮动利率。年限拉长月供会低一点，但总利息可能更多。Refinance 请填现在剩下的本金和年限；这个工具不算 Cash out 或回本期。"},
 
 "此表格不会在本站提交或保存。点击后会将所填内容带到 WhatsApp，由你确认发送给 Michael。月收入可留空；初步咨询无需提供身份证或银行文件。":{zh:"此表格不会在本站提交或保存。点击后会将所填内容带到 WhatsApp，由你确认发送给 Michael。月收入可留空；初步咨询无需提供IC或Bank 文件。"},
-"装":{en:"R",ms:"U"},
 "装修工程":{en:"Renovation",ms:"Ubah suai rumah"},
 "Family-run · 家族经营":{en:"Family-run, with my brother and father",ms:"Perniagaan keluarga, bersama abang dan ayah saya",zh:"家族经营 · Family-run"},
-"拿了钥匙要装修？我和家人一起做装修：木工（衣橱、柜台）、电工（灯位、插座）、到整间屋的翻新。贷款和装修可以一起规划，预算更清楚。":{en:"Got the keys and need renovation? My family and I do the work ourselves: carpentry (wardrobes, counters), electrical (lighting and power points) and full-home renovation. Planning the loan and the renovation together keeps the budget clear.",ms:"Dah dapat kunci dan nak ubah suai? Saya dan keluarga buat sendiri: kerja kayu (almari, kaunter), elektrik (titik lampu dan soket) hingga ubah suai satu rumah. Rancang loan dan renovation sekali, bajet lebih jelas.",zh:"拿了锁匙要装修？我和家人自己做：木工（Wardrobe、柜台）、电工（灯位、插座）、到整间屋 Renovation。Loan 和装修一起规划，预算更清楚。"},
+"木工、电工到整间翻新，我和家人自己做。贷款和装修一起算，预算更清楚。":{en:"Carpentry, electrical, full-home renovation — my family and I do the work ourselves. Planning the loan and the renovation together keeps the budget clear.",ms:"Kerja kayu, elektrik, ubah suai satu rumah — saya dan keluarga buat sendiri. Rancang loan dan renovation sekali, bajet lebih jelas.",zh:"木工、电工到整间 Renovation，我和家人自己做。Loan 和装修一起算，预算更清楚。"},
 "适合：刚拿钥匙、想翻新旧屋的人":{en:"For: new key handovers and older homes due a makeover",ms:"Untuk: baru dapat kunci atau rumah lama yang nak diubah suai",zh:"适合：刚拿锁匙、想翻新旧屋的人"},
 "问问装修 →":{en:"Ask about renovation →",ms:"Tanya tentang renovation →"},
 "装修 Renovation":{en:"Renovation",ms:"Ubah suai (Renovation)"},
@@ -248,12 +247,11 @@
 "来源链接仅供阅读，不表示本站与所列机构有代理或合作关系。":{en:"Links are for reading only and do not mean this site is an agent or partner of these institutions.",ms:"Pautan untuk bacaan sahaja dan tidak bermaksud laman ini ejen atau rakan institusi tersebut."},
 "真实案例 · Case stories":{en:"Case stories",ms:"Kisah kes sebenar",zh:"真实 Case"},
 "每个情况，都有自己的考量。":{en:"Every situation has its own considerations.",ms:"Setiap situasi ada pertimbangannya sendiri."},
-"房":{en:"H",ms:"R"},"转":{en:"R",ms:"R",zh:"R"},"估":{en:"V",ms:"N"},"伴":{en:"+",ms:"+"},
-"对贷款顾问、保险顾问这份工作有兴趣？欢迎认识我们的团队，一起成长。":{en:"Interested in working as a loan or insurance adviser? Get to know the team and grow with us.",ms:"Berminat jadi penasihat loan atau insurans? Kenali pasukan kami dan berkembang bersama.",zh:"对做 Loan 顾问、保险顾问有兴趣？欢迎认识我们的团队，一起成长。"},
+"对贷款或保险顾问这份工作有兴趣？来认识我们的团队。":{en:"Interested in working as a loan or insurance adviser? Come and meet the team.",ms:"Berminat jadi penasihat loan atau insurans? Datang kenali pasukan kami.",zh:"对做 Loan 顾问、保险顾问有兴趣？来认识我们的团队。"},
 "适合：想加入团队、了解机会的人":{en:"For: people interested in joining the team",ms:"Untuk: yang berminat menyertai pasukan"},
-"想了解 MLTA 和 MRTA？我会按具体保单比较保额、保障期、保费及条款；现金价值与受益安排以产品文件为准。":{en:"Want to understand MLTA and MRTA? I compare the actual policies: sum covered, term, premium and terms. Cash value and beneficiary arrangements follow the product documents.",ms:"Nak faham MLTA dan MRTA? Saya bandingkan polisi sebenar: jumlah, tempoh, premium dan terma. Nilai tunai dan penerima ikut dokumen produk."},
+"按具体保单比较保额、保障期、保费与条款。现金价值与受益安排以产品文件为准。":{en:"I compare the actual policies: sum covered, term, premium and terms. Cash value and beneficiary arrangements follow the product documents.",ms:"Saya bandingkan polisi sebenar: jumlah, tempoh, premium dan terma. Nilai tunai dan penerima ikut dokumen produk."},
 "适合：正在申请房贷、想清楚保险选择的人":{en:"For: people applying for a home loan who want to get the insurance right",ms:"Untuk: yang sedang mohon loan rumah dan nak pilih insurans dengan betul",zh:"适合：正在申请 Loan、想搞清楚保险怎么选的人"},
-"大部分人来找我的时候，其实也还没想清楚要办哪一个。没关系，把你的情况告诉我，我帮你理清楚方向。":{en:"Most people who come to me haven't decided what they need yet. That's fine. Tell me your situation and I'll help you work out the direction.",ms:"Ramai yang datang belum pasti apa yang mereka perlukan. Tak apa. Ceritakan situasi anda, saya bantu cari hala tuju."},
+"大部分人来的时候也还没想清楚。说说你的情况，我帮你理方向。":{en:"Most people who come to me haven't worked out what they need yet. Tell me your situation and I'll help you find the direction.",ms:"Ramai yang datang belum tahu apa yang mereka perlukan. Ceritakan situasi anda, saya bantu cari hala tuju."},
 "Before you apply · 申请前":{en:"Before you apply",ms:"Sebelum memohon"},
 "先把这三件事想清楚":{en:"Think these three through first",ms:"Fikirkan tiga perkara ini dulu"},
 "① 每月供款是否在预算内？":{en:"① Is the monthly instalment within budget?",ms:"① Ansuran bulanan dalam bajet?"},
@@ -274,6 +272,21 @@
 "文件准备与系统提交 — 通过 Loan Connect 正式提交":{en:"Documents and submission — submitted through Loan Connect",ms:"Dokumen dan penghantaran — dihantar melalui Loan Connect"},
 "审核跟进 — 全程跟进银行/机构审批进度":{en:"Follow-up — I follow the bank's review until a decision",ms:"Susulan — saya ikuti semakan bank sehingga keputusan",zh:"审批跟进 — 一路跟进 Bank 审批"},
 "批准与完成 — 确认条款，完成签约":{en:"Approval and completion — confirm terms and sign",ms:"Kelulusan dan selesai — sahkan terma dan tandatangan",zh:"Approve 与完成 — 确认条件，签 LO"},
+"示例 Sample":{en:"Sample",ms:"Contoh"},
+"同样降 0.4%，贷款越大，省得越多":{en:"The same 0.4% cut saves more on a bigger loan",ms:"Potongan 0.4% yang sama jimat lebih banyak pada pinjaman besar",zh:"同样降 0.4%，Loan 越大，省得越多"},
+"贷款金额":{en:"Loan amount",ms:"Amaun pinjaman"},
+"4.3% → 3.9% · 30 年":{en:"4.3% → 3.9% · 30 years",ms:"4.3% → 3.9% · 30 tahun"},
+"每月少供":{en:"Less per month",ms:"Kurang sebulan"},
+"全期少付利息":{en:"Less interest over the term",ms:"Kurang faedah sepanjang tempoh"},
+"用这个例子试算 →":{en:"Try this example →",ms:"Cuba contoh ini →"},
+"示例利率不是银行报价，只用来说明金额越大、差距越明显。实际利率与条款由银行决定。":{en:"Sample rates, not a bank quote — only to show that the gap widens as the amount grows. Real rates and terms are set by the bank.",ms:"Kadar contoh, bukan sebut harga bank — hanya untuk menunjukkan jurang melebar apabila amaun bertambah. Kadar dan syarat sebenar ditetapkan oleh bank."},
+"WhatsApp · 示例 Sample":{en:"WhatsApp · Sample",ms:"WhatsApp · Contoh"},
+"我自己的系统 · 示例 Sample":{en:"My own system · Sample",ms:"Sistem saya sendiri · Contoh"},
+"案件编号":{en:"Case ref",ms:"Ruj. kes"},
+"文件":{en:"Documents",ms:"Dokumen"},
+"更新于":{en:"Updated",ms:"Dikemas kini"},
+"刚刚":{en:"just now",ms:"sebentar tadi"},
+"系统一更新，你就收到通知 — 不用问我进度":{en:"The system updates, you get told \u2014 no need to ask me where it is",ms:"Sistem dikemas kini, anda dimaklumkan \u2014 tak perlu tanya saya status"},
 "内容分享 Content":{en:"Content",ms:"Kandungan"},
 "平时也在Instagram分享房贷知识":{en:"I share home loan tips on Instagram",ms:"Saya kongsi tip loan rumah di Instagram",zh:"平时也在 Instagram 分享 Loan 知识"},
 "不只是等你来问，我平时就在整理这些内容 — 可以先看看，了解我讲解事情的方式适不适合你。":{en:"Have a look first to see whether the way I explain things suits you.",ms:"Lihat dulu untuk tahu sama ada cara saya terangkan sesuai dengan anda."},
@@ -402,6 +415,7 @@
     cur = lang; localStorage.setItem('pms.lang', lang); apply(lang);
     if (window.__protRedraw) window.__protRedraw();
     if (window.__compareRedraw) window.__compareRedraw();
+    if (window.__demoRedraw) window.__demoRedraw();
   };
   function initialApply() {
     apply(cur);

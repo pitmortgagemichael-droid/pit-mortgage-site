@@ -217,28 +217,8 @@ window.saveLead = function (data) {
   fig.dataset.stage = '0';
   rows.forEach(function (r) { r.classList.add('pending'); });
 
-  /* Rows sit close enough together that on a phone all five are on screen at
-     once, so per-row intersection jumped straight to stage 4. Drive it from how
-     far the card has travelled through the viewport instead: the house rises as
-     you scroll, which is the effect, and it behaves the same at any height. */
-  var card = fig.closest('.team-card') || fig.parentElement;
-  var ticking = false;
-  function update() {
-    ticking = false;
-    var r = card.getBoundingClientRect(), vh = window.innerHeight || 800;
-    if (!r.height || r.bottom < 0 || r.top > vh) return;
-    var travelled = vh * 0.85 - r.top;
-    var span = r.height * 0.75 + vh * 0.2;
-    var p = Math.max(0, Math.min(1, travelled / span));
-    setStage(Math.max(0, Math.min(5, Math.ceil(p * 5))));
-  }
-  function onScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('.tab-btn')) setTimeout(update, 420);   // tab switch re-measures
-  });
-  update();
+  /* The house used to rise with the scroll, which meant that on a phone all five
+     rows were on screen at once and it jumped straight to the end. demo.js runs
+     it on its own clock now, in step with the WhatsApp updates beside it. */
+  window.__buildSetStage = setStage;
 })();

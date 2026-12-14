@@ -89,7 +89,10 @@ summary { cursor:pointer; padding:14px 0; }
 .consult-band .btn { flex-shrink:0; background:#f4d3b7; color:#173344; }
 .svc-card { padding:26px; box-shadow:none; }
 .svc-card:hover { box-shadow:0 10px 30px #21374608; transform:translateY(-2px); }
-.svc-icon { border-radius:9px; width:44px; height:44px; }
+.svc-icon { border-radius:11px; width:46px; height:46px;
+  background:var(--gold-soft); border-color:color-mix(in srgb, var(--gold) 34%, transparent); }
+.svc-icon svg { width:24px; height:24px; }
+.svc-card:hover .svc-icon { background:var(--gold); color:#fff; border-color:var(--gold); }
 .services-layout { grid-template-columns:1fr 280px; }
 .svc-card p { color:var(--muted); }
 .calc-card { padding:26px; background:#edf1f1; }
@@ -262,9 +265,15 @@ dialog #quick-description { font-size:.9rem; color:var(--muted); }
 /* ───────── 办理流程：房子随着进度盖起来 ─────────
    每一个流程步骤进入视线，房子就盖高一层 —— 从地基到交钥匙。
    刻意用线条而不是金币或钞票：这是持牌顾问的网站，不是致富广告。 */
-.build{margin:4px 0 18px;padding:14px 10px 10px;border:1px solid var(--line);
+.build{margin:4px 0 14px;padding:12px 10px 8px;border:1px solid var(--line);
   border-radius:14px;background:var(--surface-2);position:relative;overflow:hidden}
-.build svg{width:100%;height:auto;display:block;overflow:visible}
+.build svg{width:100%;max-width:330px;height:auto;display:block;overflow:visible;margin:0 auto}
+/* the full house, always faintly there: an empty box at stage 1 looked broken */
+.build svg .b-ghost{stroke:var(--paper);stroke-width:2.2;opacity:.13;
+  stroke-dasharray:none !important}
+.build svg .b-ghost *{stroke-dasharray:none !important;stroke-dashoffset:0 !important;
+  transition:none !important}
+.build[data-stage="5"] svg .b-ghost{opacity:0;transition:opacity .6s ease}
 .build svg g{fill:none;stroke:var(--paper);stroke-width:3.4;
   stroke-linecap:round;stroke-linejoin:round}
 .build svg .b-ground{stroke:var(--muted);stroke-width:2.4}
@@ -367,4 +376,105 @@ html,body{max-width:100%;overflow-x:clip}
   .hero-ctas .btn-secondary { flex:1 1 116px; }
   .contact-dock div { min-width:0; line-height:1.25; }
   .contact-dock .btn { white-space:normal; text-align:center; max-width:53%; }
+}
+
+/* ── the case-progress film ───────────────────────────────────────────────
+   Sits under the house in the process card. A visitor asking "how will I know
+   where my case is?" gets shown rather than told. ──────────────────────── */
+.wa-film{margin:14px 0 18px}
+
+/* the system of record, shown so the message below has an origin */
+.lc-panel{border:1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+  border-radius:14px;background:var(--surface);overflow:hidden}
+.lc-head{display:flex;align-items:center;gap:10px;padding:10px 13px;
+  border-bottom:1px solid var(--line);background:var(--night);color:var(--cream)}
+.lc-mark{width:28px;height:28px;border-radius:7px;flex:none;display:grid;place-items:center;
+  background:var(--ember);color:#fff;font-weight:800;font-size:.64rem;letter-spacing:.04em}
+.lc-who{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.lc-who b{font-size:.84rem;color:#fff}
+.lc-who i{font-style:normal;font-size:.66rem;color:#b9b2a6;letter-spacing:.03em}
+.lc-state{flex:none;font-size:.66rem;font-weight:700;letter-spacing:.04em;
+  border:1px solid #4a443c;border-radius:999px;padding:3px 10px;color:var(--ember);
+  transition:color .4s ease,border-color .4s ease,background .4s ease}
+.lc-state.done{color:#0d0d0d;background:var(--ember);border-color:var(--ember)}
+.lc-body{display:flex;gap:18px;padding:12px 13px 10px;flex-wrap:wrap}
+.lc-body>div{display:flex;flex-direction:column;gap:2px;min-width:70px}
+.lc-body span{font-size:.62rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.lc-body b{font-size:.84rem;font-variant-numeric:tabular-nums}
+.lc-link{margin:9px 0;font-size:.72rem;color:var(--gold-strong);text-align:center;
+  position:relative}
+.lc-link::before{content:"↓";display:block;font-size:.8rem;opacity:.65;margin-bottom:2px}
+
+.wa-panel{border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);overflow:hidden}
+.wa-film-head{display:flex;align-items:center;gap:10px;padding:10px 13px;
+  border-bottom:1px solid var(--line);background:var(--surface-2)}
+.wa-ava{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--gold);color:#fff;font-weight:700;font-size:.8rem}
+.wa-who{display:flex;flex-direction:column;line-height:1.25;flex:1;min-width:0}
+.wa-who b{font-size:.84rem}
+.wa-who i{font-style:normal;font-size:.66rem;color:var(--muted);letter-spacing:.03em}
+.wa-step{font-size:.68rem;color:var(--gold-strong);font-weight:700;letter-spacing:.08em;flex:none}
+.wa-screen{position:relative;min-height:84px;padding:14px 13px;display:flex;align-items:center}
+.wa-bubble{margin:0;font-size:.86rem;line-height:1.55;color:var(--paper);
+  background:var(--gold-soft);border-radius:4px 13px 13px 13px;padding:10px 13px;
+  opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease}
+.wa-bubble.in{opacity:1;transform:none}
+.wa-typing{position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  display:none;gap:4px;padding:11px 13px;background:var(--gold-soft);border-radius:4px 13px 13px 13px}
+.wa-typing.on{display:flex}
+.wa-typing i{width:6px;height:6px;border-radius:50%;background:var(--gold-strong);opacity:.4;
+  animation:wa-blink 1.1s infinite}
+.wa-typing i:nth-child(2){animation-delay:.18s}
+.wa-typing i:nth-child(3){animation-delay:.36s}
+@keyframes wa-blink{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.wa-rail{display:flex;gap:5px;padding:0 13px 12px}
+.lc-panel .wa-rail{padding:0 13px 12px}
+.wa-rail .wa-pip{height:3px;flex:1;border-radius:2px;background:var(--line);transition:background .4s ease}
+.wa-rail .wa-pip.on{background:var(--gold)}
+
+/* ── the savings ticker above the calculator ──────────────────────────── */
+.demo-band{border:1px solid color-mix(in srgb, var(--gold) 30%, var(--line));
+  border-radius:16px;background:linear-gradient(180deg,var(--gold-soft),var(--surface));
+  padding:18px 20px 14px;margin:0 0 20px}
+.demo-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.demo-tag{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold-strong);border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius:999px;padding:3px 9px}
+.demo-lead{font-size:.86rem;color:var(--paper);font-weight:600}
+.demo-body{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.demo-amt{display:flex;flex-direction:column;gap:2px;flex:none}
+.demo-amt span{font-size:.68rem;color:var(--muted);letter-spacing:.05em}
+.demo-amt b{font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.demo-mid{font-size:.74rem;color:var(--gold-strong);font-weight:600;
+  border-left:1px solid color-mix(in srgb, var(--gold) 35%, transparent);padding-left:22px;flex:none}
+.demo-out{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.demo-out div{display:flex;flex-direction:column;gap:2px}
+.demo-out span{font-size:.68rem;color:var(--muted);letter-spacing:.05em}
+.demo-out b{font-size:1.15rem;font-weight:700;color:var(--gold-strong);font-variant-numeric:tabular-nums}
+.demo-foot{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.demo-dots{display:flex;gap:5px}
+.demo-dots i{width:18px;height:3px;border-radius:2px;background:color-mix(in srgb, var(--gold) 25%, transparent);
+  transition:background .4s ease}
+.demo-dots i.on{background:var(--gold)}
+.demo-try{margin-left:auto;background:none;border:none;cursor:pointer;padding:0;
+  font:inherit;font-size:.8rem;font-weight:600;color:var(--gold-strong)}
+.demo-try:hover{text-decoration:underline}
+.demo-band .calc-note{margin:10px 0 0;font-size:.7rem}
+.demo-band.flash{animation:demo-flash .5s ease}
+@keyframes demo-flash{from{border-color:var(--gold)}to{border-color:color-mix(in srgb, var(--gold) 30%, var(--line))}}
+
+@media (max-width:640px){
+  .demo-band{padding:16px}
+  .demo-body{gap:14px}
+  .demo-mid{border-left:none;padding-left:0;width:100%;order:3}
+  .demo-out{margin-left:0;gap:18px;width:100%}
+  .demo-out b{font-size:1.05rem}
+  .wa-screen{min-height:96px}
+  .lc-body{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wa-typing i{animation:none}
+  .wa-bubble{transition:none;opacity:1;transform:none}
+  .demo-band.flash{animation:none}
 }
