@@ -7,7 +7,7 @@ const i18n = readFileSync('i18n.js','utf8');
 test('mortgage-first first screen with portrait, direct WhatsApp, and calculator', () => {
  const h = html.match(/<section class="hero">[\s\S]*?<\/section>/)[0];
  assert.match(h, /买房或转贷，/); assert.match(h, /assets\/original-2.jpg/);
- assert.match(h, /class="btn btn-primary" href="https:\/\/wa.me\/60174648113\?text=[^"]+"[^>]*>\s*<svg/);
+ assert.match(h, /class="btn btn-primary" href="https:\/\/wa.me\/60187685303\?text=[^"]+"[^>]*>\s*<svg/);
  assert.doesNotMatch(h.match(/<a class="btn btn-primary"[^>]*>/)[0], /data-lead/);
  assert.match(h, /href="#compare"/); assert.ok(existsSync('assets/original-2.jpg'));
 });
@@ -19,13 +19,13 @@ test('all three languages and core tools stay accessible', () => {
 });
 test('public canonical stays unchanged and sticky contact is a direct link', () => {
  assert.match(html, /rel="canonical" href="https:\/\/fuerdai-mortgage.web.app\//);
- assert.match(html, /class="contact-dock"[^\n]*href="https:\/\/wa.me\/60174648113/);
+ assert.match(html, /class="contact-dock"[^\n]*href="https:\/\/wa.me\/60187685303/);
 });
 test('nav, hero, and dock open the exact public number without invoking a form', () => {
  const links = [...html.matchAll(/<a class="(?:nav-cta|btn btn-primary)" href="(https:\/\/wa\.me\/[^"]+)"[^>]*>/g)];
  assert.equal(links.length, 3);
  for (const link of links) {
-   assert.equal(new URL(link[1]).pathname,'/60174648113');
+   assert.equal(new URL(link[1]).pathname,'/60187685303');
    assert.doesNotMatch(link[0], /data-lead|onclick/);
    assert.match(link[0], /rel="noopener"/);
  }

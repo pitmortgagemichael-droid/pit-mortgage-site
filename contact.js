@@ -42,7 +42,7 @@
     if (window.saveLead) window.saveLead({
       name: name.value.trim(), phone: phone.value.trim(), service: interest.value
     });
-    window.open('https://wa.me/60174648113?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    window.open('https://wa.me/60187685303?text=' + encodeURIComponent(message), '_blank', 'noopener');
     error.textContent = '请在 WhatsApp 内确认并发送，Michael 才会收到。若未打开，请检查浏览器是否拦截了新窗口。';
   });
 })();

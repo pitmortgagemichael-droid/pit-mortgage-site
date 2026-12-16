@@ -20,7 +20,7 @@ element('quick-name').value='   ';element('quick-phone').value='0123456789';subm
 element('quick-name').value='Test & 测试';element('quick-phone').value='123';submit();assert.equal(opened.length,0);
 assert.equal(element('quick-phone').attrs['aria-invalid'],'true');
 element('quick-phone').value='+60 12-345 6789';submit();assert.equal(opened.length,1);
-const url=new URL(opened[0][0]);assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/60174648113');
+const url=new URL(opened[0][0]);assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/60187685303');
 assert.match(url.searchParams.get('text'),/Test & 测试/);assert.match(url.searchParams.get('text'),/MRTA \/ MLTA 比较/);
 assert.equal(opened[0][2],'noopener');
 element('close').handlers.click();assert.equal(dialog.open,false);
