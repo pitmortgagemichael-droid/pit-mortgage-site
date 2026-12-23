@@ -6,6 +6,8 @@
   const phone = document.getElementById('quick-phone');
   const interest = document.getElementById('quick-interest');
   const error = document.getElementById('quick-error');
+  const pdpa = document.getElementById('quick-pdpa');
+  const trap = document.getElementById('quick-website');
   let opener;
   function validPhone(value) {
     return /^[+\d\s()-]+$/.test(value) && /^\d{8,15}$/.test(value.replace(/\D/g, ''));
@@ -14,6 +16,13 @@
     button.addEventListener('click', event => {
       event.preventDefault();
       opener = button;
+      // 有些按钮的项目（估价协助、律师转介）不在下拉选单里；没有就补上，否则会变成空白。
+      if (interest.options && typeof document.createElement === 'function' &&
+          ![].some.call(interest.options, o => o.value === button.dataset.lead)) {
+        const extra = document.createElement('option');
+        extra.textContent = button.dataset.lead;
+        interest.appendChild(extra);
+      }
       interest.value = button.dataset.lead;
       error.textContent = '';
       phone.removeAttribute('aria-invalid');
@@ -37,10 +46,12 @@
       error.textContent = '请填写有效联系电话（8–15位数字，可包含国家区号）。';
       phone.focus(); return;
     }
+    if (pdpa && !pdpa.checked) { error.textContent = '请先勾选同意栏，才能发送。Please tick the consent box first.'; pdpa.focus(); return; }
     error.textContent = '';
     const message = ['Hi Michael, 我想预约初步咨询。', '', '称呼：' + name.value.trim(), '联系电话：' + phone.value.trim(), '咨询项目：' + interest.value].join('\n');
     if (window.saveLead) window.saveLead({
-      name: name.value.trim(), phone: phone.value.trim(), service: interest.value
+      name: name.value.trim(), phone: phone.value.trim(), service: interest.value,
+      form: 'quick', pdpa_consent: !!(pdpa && pdpa.checked), website: trap ? trap.value : ''
     });
     window.open('https://wa.me/60187685303?text=' + encodeURIComponent(message), '_blank', 'noopener');
     error.textContent = '请在 WhatsApp 内确认并发送，Michael 才会收到。若未打开，请检查浏览器是否拦截了新窗口。';
@@ -137,11 +148,12 @@
     privacy: {
       h: '隐私政策 Privacy Notice',
       b: '<p>本通知依据马来西亚《2010年个人资料保护法令》(PDPA 2010) 提供。</p>' +
-         '<h3>我们收集什么</h3><p>当你填写咨询表单时，我们会收集你主动提供的：姓名、联络电话、电邮、所在地区、大约收入范围，以及你想咨询的项目与留言内容。</p>' +
+         '<h3>谁在收集</h3><p>富二贷 · Michael Liang。</p>' +
+         '<h3>我们收集什么</h3><p>当你填写咨询表单并勾选同意后，我们会保存你主动提供的：姓名、联络电话、所在地区、月收入（选填）、你想咨询的项目与留言内容，以及你是从哪个平台或链接来到本站。我们不会在表单收集身份证号码或任何文件。</p>' +
          '<h3>为什么收集</h3><p>仅用于回复你的咨询、评估适合的贷款或保障方案，以及在你同意下代你向银行或保险公司提交申请。</p>' +
          '<h3>会给谁</h3><p>在处理你的申请所必要的范围内，可能提供给你所申请的银行、金融机构或保险公司。我们不会把你的资料出售或租予第三方作营销用途。</p>' +
-         '<h3>储存与安全</h3><p>资料保存在受密码保护的系统中，只有处理你个案的人员可以存取。保存期限为处理需要及法律要求的期间。</p>' +
-         '<h3>你的权利</h3><p>你可以随时要求查阅、更正或删除你的个人资料，或撤回同意。请电邮 <a href="mailto:pit.mortgage.michael@gmail.com">pit.mortgage.michael@gmail.com</a>。</p>' +
+         '<h3>储存与安全</h3><p>按下表单按钮时，资料会先保存到我们的客户管理系统，再打开 WhatsApp；即使你没有在 WhatsApp 按发送，我们也可能依这些资料联系你。资料保存在受密码保护的系统中，只有处理你个案的人员可以存取。保存期限为处理需要及法律要求的期间。</p>' +
+         '<h3>你的权利</h3><p>你可以随时要求查阅、更正或删除你的个人资料，或撤回同意。请通过 WhatsApp 或电邮 <a href="mailto:pit.mortgage.michael@gmail.com">pit.mortgage.michael@gmail.com</a> 联系我们。</p>' +
          '<h3>本网站的工具</h3><p>页面上的计算器完全在你的浏览器内运算，输入的数字不会自动传送给我们，除非你按下发送按钮。</p>'
     },
     terms: {
@@ -162,42 +174,112 @@
 })();
 
 /* ─────────────────────────────────────────────────────────────
-   Google Form 收件箱 — 每一份咨询都存下来，不再只靠 WhatsApp。
-   原本的做法：表单只是拼出一段文字再打开 WhatsApp。客户若没按发送，
-   这条线索就永远消失，而且 Michael 完全不会知道它存在过。
-   现在：先静默写进 Google Form（即写进他的 Google Sheet 并触发邮件通知），
-   再照常打开 WhatsApp。两条路都走，哪一条断了都还有记录。
+   咨询表格 → Loan Connect（23 Dec 2026）
+   两个表格按下按钮时，先把资料送进 Loan Connect 成为一个 lead，再打开 WhatsApp。
+   客户就算没在 WhatsApp 按发送，Michael 也知道他来过。
 
-   设定方法：把 FORM_ID 与每个栏位的 entry.xxx 填进去即可启用。
-   未填之前行为完全不变，不会有任何东西被破坏。
+   三条不能改的规矩：
+   1. 绝不等服务器回复才开 WhatsApp。window.open 必须留在点击事件里同步执行，
+      否则手机浏览器会当成弹窗拦掉。存得慢、存失败，WhatsApp 都照开。
+   2. 这里没有任何密钥。接口只收不回（只回 ok），访客读不到任何客户资料。
+   3. 来源只看 utm_source → referrer → direct，由服务器判断，这里只负责带过去。
    ───────────────────────────────────────────────────────────── */
-window.LEAD_SINK = {
-  FORM_ID: '',              // 例：1FAIpQLSd....  (来自 /forms/d/e/<FORM_ID>/viewform)
-  fields: {
-    name:    '',            // entry.xxxxxxxxx
-    phone:   '',
-    email:   '',
-    area:    '',
-    income:  '',
-    service: '',
-    message: ''
+(function () {
+  var PDPA_VERSION = '2026-12-23';
+  var QUEUE_KEY = 'fed_pending_enquiries';
+  var SRC_KEY = 'fed_landing';
+  var host = (typeof location !== 'undefined' && location.hostname) || '';
+  // 本机预览连本机的测试版 Loan Connect；其他一律连正式站。刻意不接受网址参数改接口，
+  // 否则别人可以做一条链接，把访客填的资料导去别的地方。
+  var API = (host === 'localhost' || host === '127.0.0.1')
+    ? 'http://127.0.0.1:8123/api/public/enquiry'
+    : 'https://loanconnect100.com/api/public/enquiry';
+
+  function store(kind) { try { return window[kind]; } catch (e) { return null; } }
+
+  // 第一次进站时记下来源，之后切换分页、打开表格都用同一份。
+  function landing() {
+    var ss = store('sessionStorage');
+    var utm = '';
+    try { utm = new URLSearchParams(location.search).get('utm_source') || ''; } catch (e) {}
+    // 带 utm_source 的链接永远算数：同一个分页里后来才点进来的广告链接，要盖过先前的记录。
+    if (!utm) {
+      try {
+        var saved = ss && ss.getItem(SRC_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+    }
+    var first = { utm_source: utm.slice(0, 60), referrer: '', page: '' };
+    try {
+      first.referrer = (document.referrer || '').slice(0, 300);
+      first.page = (location.pathname + location.search).slice(0, 300);
+    } catch (e) {}
+    try { if (ss) ss.setItem(SRC_KEY, JSON.stringify(first)); } catch (e) {}
+    return first;
   }
-};
-window.saveLead = function (data) {
-  var C = window.LEAD_SINK;
-  if (!C || !C.FORM_ID) return false;          // 未设定就安静跳过
+  var LANDING = landing();
+
+  function readQueue() {
+    try { return JSON.parse(store('localStorage').getItem(QUEUE_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function writeQueue(list) {
+    try {
+      var ls = store('localStorage');
+      if (list.length) ls.setItem(QUEUE_KEY, JSON.stringify(list.slice(-3))); else ls.removeItem(QUEUE_KEY);
+    } catch (e) {}
+  }
+  // 没存进去的，留在访客自己的浏览器里，下次进站补送一次；超过 7 天就丢掉。
+  function remember(payload) {
+    var copy = {}; Object.keys(payload).forEach(function (k) { copy[k] = payload[k]; });
+    copy.late = true; copy.queued_at = Date.now();
+    var list = readQueue(); list.push(copy); writeQueue(list);
+  }
+
+  function send(payload, onFail) {
+    var body = JSON.stringify(payload);
+    try {
+      // text/plain 是「简单请求」，不需要预检，所以页面马上跳去 WhatsApp 也送得出去。
+      fetch(API, {
+        method: 'POST', mode: 'cors', credentials: 'omit', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body
+      }).then(function (res) {
+        // 4xx 是资料本身被拒，重送也一样；只有限流和服务器错误才值得补送。
+        if (!res.ok && (res.status === 429 || res.status >= 500) && onFail) onFail();
+      }).catch(function () { if (onFail) onFail(); });
+      return true;
+    } catch (e) {
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(API, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return true;
+      } catch (e2) {}
+      if (onFail) onFail();
+      return false;
+    }
+  }
+
+  window.saveLead = function (data) {
+    try {
+      if (!data || data.pdpa_consent !== true) return false;   // 没同意就不存
+      var payload = {
+        name: data.name || '', phone: data.phone || '', area: data.area || '',
+        income: data.income || '', service: data.service || '', message: data.message || '',
+        form: data.form || '', website: data.website || '',
+        pdpa_consent: true, pdpa_version: PDPA_VERSION,
+        utm_source: LANDING.utm_source, referrer: LANDING.referrer, page: LANDING.page
+      };
+      return send(payload, function () { remember(payload); });
+    } catch (e) { return false; }                               // 无论如何不能挡住 WhatsApp
+  };
+
+  // 补送上次没存成功的。
   try {
-    var body = new URLSearchParams();
-    Object.keys(C.fields).forEach(function (k) {
-      if (C.fields[k] && data[k] != null && data[k] !== '') body.append(C.fields[k], data[k]);
+    var waiting = readQueue().filter(function (p) { return p && Date.now() - (p.queued_at || 0) < 7 * 864e5; });
+    writeQueue([]);
+    waiting.forEach(function (p) {
+      var again = p; delete again.queued_at;
+      send(again, function () { remember(again); });
     });
-    if (![].concat(body).length && !body.toString()) return false;
-    // no-cors：Google 不回传结果，所以这是「尽力送达」，绝不阻挡 WhatsApp 那一步
-    fetch('https://docs.google.com/forms/d/e/' + C.FORM_ID + '/formResponse',
-          { method: 'POST', mode: 'no-cors', body: body });
-    return true;
-  } catch (e) { return false; }
-};
+  } catch (e) {}
+})();
 
 /* ─────────────────────────────────────────────────────────────
    办理流程的房子 — 每个步骤滚进视线，房子就盖高一层。

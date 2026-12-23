@@ -376,6 +376,13 @@
   .composer textarea { min-height: 78px; resize: vertical; }
   .composer select:focus, .composer textarea:focus, .composer input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
   .composer input:invalid:not(:placeholder-shown) { border-color: var(--rust); }
+  .pdpa { display: grid; gap: 6px; }
+  #lead-form .pdpa label.pdpa-check, #quick-form .pdpa label.pdpa-check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.82rem; line-height: 1.6; letter-spacing: 0; text-transform: none; font-weight: 400; cursor: pointer; text-align: left; margin: 0; }
+  #lead-form .pdpa label.pdpa-check input[type="checkbox"], #quick-form .pdpa label.pdpa-check input[type="checkbox"] { flex: 0 0 20px; width: 20px; height: 20px; min-height: 0; margin: 3px 0 0; padding: 0; accent-color: var(--wa, #1f8f5f); }
+  #lead-form .pdpa label.pdpa-check span, #quick-form .pdpa label.pdpa-check span { flex: 1 1 auto; min-width: 0; }
+  #lead-form .pdpa p.pdpa-note, #quick-form .pdpa p.pdpa-note { font-size: 0.74rem; line-height: 1.6; color: var(--muted); margin: 0; text-align: left; }
+  .pdpa-note a { text-decoration: underline; }
+  .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .form-hint { font-size: 0.78rem; color: var(--muted); margin: -2px 0 0; }
   .form-hint.ok { color: var(--wa); }
   .contact-alt { margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
@@ -819,7 +826,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 <details><summary>还没选好房子，可以先咨询吗？</summary><p>可以先聊预算、预期月供和准备方向。计算器只是估算；实际可贷额度需要结合文件和银行审核。</p></details>
 <details><summary>现在需要上传身份证或银行月结单吗？</summary><p>不需要。初步咨询只需称呼、联系方式和想了解的项目。需要进一步评估时，再与 Michael 确认文件清单及提交方式。</p></details>
 <details><summary>较低月供，就代表贷款更便宜吗？</summary><p>不一定。延长年限可能降低月供但增加总利息；转贷还需计算前期费用与原贷款的相关成本。</p></details>
-<details><summary>填完表格后，Michael 就会收到吗？</summary><p>你还需要在打开的 WhatsApp 内按发送。本站不会自动保存或提交表格内容，也不会自动发送消息。</p></details>
+<details><summary>填完表格后，Michael 就会收到吗？</summary><p>会。按下按钮后，你填写的资料会先保存给 Michael，再打开 WhatsApp。在 WhatsApp 内按发送，他能更快回复你。本站不会替你发送任何消息。</p></details>
 </div></div></section>
 <section class="block contact" id="contact" data-tab-panel="contact">
   <div class="wrap contact-inner reveal">
@@ -879,12 +886,17 @@ button:disabled { opacity:.5; cursor:not-allowed; }
         <label class="label" for="svc-msg">简单说说你的情况（可留空）</label>
           <textarea id="svc-msg" maxlength="2000" placeholder="例如：想买RM50万的房子，第一次贷款，想知道要准备多少钱"></textarea>
       </div>
-      <p class="form-hint" id="form-hint">请先填写姓名、电话和咨询项目，才能发送 🙂</p>
+      <div class="pdpa">
+        <label class="pdpa-check" for="f-pdpa"><input type="checkbox" id="f-pdpa" name="pdpa" required><span>我同意富二贷（Michael Liang）收集并使用我填写的资料，用于回复本次咨询及后续跟进。I agree that 富二贷 (Michael Liang) may collect and use the details I submit to respond to this enquiry and follow up.</span></label>
+        <p class="pdpa-note"><span>我们只保存你在此填写的资料，不会出售或转交给无关第三方。你可以随时通过 WhatsApp 或电邮要求查看、更正或删除。We keep only what you enter here and never sell it or pass it to unrelated parties. You may ask to view, correct or delete it at any time by WhatsApp or email.</span> <a href="javascript:void(0)" onclick="openLegal('privacy')">详见隐私政策 Privacy Notice</a></p>
+        <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+      </div>
+      <p class="form-hint" id="form-hint">请先填写姓名、电话和咨询项目，并勾选同意，才能发送 🙂</p>
       <button type="submit" class="btn btn-primary" id="wa-compose-btn" style="justify-content:center; width:100%;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.32A8.86 8.86 0 0 0 12.05 4a8.94 8.94 0 0 0-7.75 13.4L3 21l3.7-1.28a8.9 8.9 0 0 0 4.35 1.12h.01a8.94 8.94 0 0 0 6.54-15.52ZM12.05 19.4a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.24.78.75-2.2-.18-.28a7.44 7.44 0 1 1 13.85-3.9 7.42 7.42 0 0 1-8.13 6.8Zm4.08-5.57c-.22-.11-1.31-.65-1.52-.72s-.35-.11-.5.11-.58.72-.71.87-.26.17-.48.06a6.1 6.1 0 0 1-1.79-1.1 6.7 6.7 0 0 1-1.24-1.54c-.13-.22 0-.34.1-.45s.22-.26.33-.39a1.5 1.5 0 0 0 .22-.37.4.4 0 0 0 0-.39c-.06-.11-.5-1.2-.68-1.65s-.36-.37-.5-.38h-.43a.82.82 0 0 0-.6.28 2.5 2.5 0 0 0-.78 1.86 4.36 4.36 0 0 0 .91 2.3 9.9 9.9 0 0 0 3.8 3.36c.53.23.94.36 1.26.47a3 3 0 0 0 1.39.09 2.27 2.27 0 0 0 1.49-1.05 1.85 1.85 0 0 0 .13-1.05c-.06-.09-.2-.15-.42-.26Z"/></svg>
         打开 WhatsApp，确认后发送
       </button>
-    <p class="calc-note">此表格不会在本站提交或保存。点击后会将所填内容带到 WhatsApp，由你确认发送给 Michael。月收入可留空；初步咨询无需提供身份证或银行文件。</p>
+    <p class="calc-note">按下按钮后，本站会先保存你填写的资料，再打开 WhatsApp 让你确认发送给 Michael。月收入可留空；初步咨询无需提供身份证或银行文件。</p>
     </form>
 
     <p class="contact-alt">或直接邮件：<a href="mailto:pit.mortgage.michael@gmail.com">pit.mortgage.michael@gmail.com</a></p>
@@ -1081,17 +1093,19 @@ button:disabled { opacity:.5; cursor:not-allowed; }
     var incomeEl = document.getElementById('f-income');
     var svcSelect = document.getElementById('svc-select');
     var msgBox = document.getElementById('svc-msg');
+    var pdpaEl = document.getElementById('f-pdpa');
+    var trapEl = document.getElementById('f-website');
 
     function checkReady() {
       var phoneValid = /^[+\d\s()-]+$/.test(phoneEl.value.trim()) && /^\d{8,15}$/.test(phoneEl.value.replace(/\D/g, ''));
       phoneEl.setCustomValidity(phoneValid || !phoneEl.value ? '' : '请填写有效联系电话（8–15位数字）。');
-      var ready = nameEl.value.trim() && phoneValid && svcSelect.value;
-      hint.textContent = ready ? '资料齐了，可以发送 ✓' : '请先填写姓名、电话和咨询项目，才能发送 🙂';
+      var ready = nameEl.value.trim() && phoneValid && svcSelect.value && pdpaEl.checked;
+      hint.textContent = ready ? '资料齐了，可以发送 ✓' : '请先填写姓名、电话和咨询项目，并勾选同意，才能发送 🙂';
       hint.classList.toggle('ok', !!ready);
       return ready;
     }
 
-    [nameEl, phoneEl, areaEl, incomeEl, svcSelect, msgBox].forEach(function (el) {
+    [nameEl, phoneEl, areaEl, incomeEl, svcSelect, msgBox, pdpaEl].forEach(function (el) {
       el.addEventListener('input', checkReady);
       el.addEventListener('change', checkReady);
     });
@@ -1102,6 +1116,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
       if (!checkReady()) {
         if (!nameEl.value.trim()) { nameEl.focus(); }
         else if (!phoneEl.value.trim()) { phoneEl.focus(); }
+        else if (!pdpaEl.checked) { pdpaEl.focus(); }
         return;
       }
       var lines = [
@@ -1121,7 +1136,8 @@ button:disabled { opacity:.5; cursor:not-allowed; }
       if (window.saveLead) window.saveLead({
         name: nameEl.value.trim(), phone: phoneEl.value.trim(),
         area: areaEl.value.trim(), income: incomeEl.value.trim(),
-        service: svcSelect.value, message: msgBox.value.trim()
+        service: svcSelect.value, message: msgBox.value.trim(),
+        form: 'contact', pdpa_consent: pdpaEl.checked, website: trapEl ? trapEl.value : ''
       });
       window.open('https://wa.me/60187685303?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
@@ -1137,17 +1153,22 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 <label for="quick-name">怎么称呼你 Name</label><input id="quick-name" name="name" autocomplete="name" maxlength="80" required placeholder="你的称呼">
 <label for="quick-phone">联系电话 / WhatsApp</label><input id="quick-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" required placeholder="例如：012-3456789" aria-describedby="quick-error">
 <label for="quick-interest">想了解什么？</label><select id="quick-interest"><option>房屋贷款 New Housing Loan</option><option>转贷 Refinance</option><option>LPPSA 公务员贷款</option><option>MRTA / MLTA 比较</option><option>装修 Renovation</option><option>还不确定，想先了解一下</option></select>
+<div class="pdpa">
+        <label class="pdpa-check" for="quick-pdpa"><input type="checkbox" id="quick-pdpa" name="pdpa" required><span>我同意富二贷（Michael Liang）收集并使用我填写的资料，用于回复本次咨询及后续跟进。I agree that 富二贷 (Michael Liang) may collect and use the details I submit to respond to this enquiry and follow up.</span></label>
+        <p class="pdpa-note"><span>我们只保存你在此填写的资料，不会出售或转交给无关第三方。你可以随时通过 WhatsApp 或电邮要求查看、更正或删除。We keep only what you enter here and never sell it or pass it to unrelated parties. You may ask to view, correct or delete it at any time by WhatsApp or email.</span> <a href="javascript:void(0)" onclick="openLegal('privacy')">详见隐私政策 Privacy Notice</a></p>
+        <div class="hp-field" aria-hidden="true"><label for="quick-website">Website</label><input type="text" id="quick-website" name="website" tabindex="-1" autocomplete="off"></div>
+      </div>
 <p id="quick-error" class="form-error" role="status"></p>
-<p class="calc-note">点击后会把所填资料带到 WhatsApp。你确认发送后，Michael 才会收到并用于回复本次咨询。本站不自动保存这些资料。</p>
+<p class="calc-note">按下按钮后，本站会先保存你填写的资料，再打开 WhatsApp。即使你没有在 WhatsApp 按发送，Michael 也可能依这些资料联系你。</p>
 <button type="submit" class="btn btn-primary">打开 WhatsApp，确认后发送 ↗</button>
 <p class="calc-note">暂时不需要身份证、收入或银行文件。</p>
 </form></dialog>
 
-<script src="i18n.js?v=20261215a"></script>
+<script src="i18n.js?v=20261223a"></script>
 <script src="comparison.js?v=20261203-calc-locale"></script>
 <script src="cases.js?v=20261215a"></script>
 <script src="motion.js?v=20261213b"></script>
-<script src="contact.js?v=20261215a"></script>
+<script src="contact.js?v=20261223a"></script>
 <script src="demo.js?v=20261214a"></script>
 </body>
 </html>
