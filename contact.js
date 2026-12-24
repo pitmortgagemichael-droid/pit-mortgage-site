@@ -84,7 +84,23 @@
     markOverflow();
   }
 
+  // 联系表格不属于任何分页：它固定在每个分页的底部。要去「联系我」就留在当前分页，滑到表格。
+  function toContact(smooth) {
+    var el = document.getElementById('contact');
+    if (!el) return;
+    var head = document.querySelector('header.nav');
+    var offset = (head ? head.getBoundingClientRect().height : 70) + bar.getBoundingClientRect().height + 8;
+    var top = Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - offset);
+    try { window.scrollTo({ top: top, behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { window.scrollTo(0, top); }
+  }
+
   function activate(name, scroll, writeHash) {
+    if (name === 'contact') {
+      if (!btns.some(function (b) { return b.classList.contains('is-active'); })) activate('compare', false, false);
+      if (writeHash) { try { history.replaceState(null, '', '#contact'); } catch (e) {} }
+      if (scroll) toContact(true);
+      return;
+    }
     if (!btns.some(function (b) { return b.dataset.tab === name; })) name = 'compare';
     btns.forEach(function (b) {
       var on = b.dataset.tab === name;
@@ -135,7 +151,7 @@
     if (!a || e.defaultPrevented || a.hasAttribute('data-lead')) return;
     var name = a.getAttribute('href').slice(1);
     if (name === 'content') name = 'trust';
-    if (!btns.some(function (b) { return b.dataset.tab === name; })) return;
+    if (name !== 'contact' && !btns.some(function (b) { return b.dataset.tab === name; })) return;
     e.preventDefault();
     window.showHome('#' + name);
   });
@@ -151,6 +167,16 @@
     initial = '';
   }
   activate(initial === 'content' ? 'trust' : initial, false, false);
+  // 带 #contact 的链接：页面排好之后滑到表格。
+  if (initial === 'contact') window.addEventListener('load', function () {
+    // 计算器和图片排好后页面会变高，所以多对几次位置；访客自己一动就停。
+    var stop = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { stop = true; }, { passive: true, once: true });
+    });
+    toContact(false);
+    [300, 900, 1800, 3000].forEach(function (ms) { setTimeout(function () { if (!stop) toContact(false); }, ms); });
+  });
   if (!initial) {
     window.scrollTo(0, 0);
     // Safari positions the page after this script runs, so claim the top again on load

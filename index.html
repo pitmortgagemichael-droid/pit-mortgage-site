@@ -508,7 +508,6 @@ button:disabled { opacity:.5; cursor:not-allowed; }
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="services">服务项目</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="trust">认识 Michael</button>
     <button class="tab-btn" role="tab" aria-selected="false" data-tab="faq">常见问题</button>
-    <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">联系我</button>
   </div>
 </nav>
 
@@ -820,7 +819,8 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 <details><summary>较低月供，就代表贷款更便宜吗？</summary><p>不一定。延长年限可能降低月供但增加总利息；转贷还需计算前期费用与原贷款的相关成本。</p></details>
 <details><summary>填完表格后，Michael 就会收到吗？</summary><p>会。按下按钮后，你填写的资料会先保存给 Michael，再打开 WhatsApp。在 WhatsApp 内按发送，他能更快回复你。本站不会替你发送任何消息。</p></details>
 </div></div></section>
-<section class="block contact" id="contact" data-tab-panel="contact">
+<!-- 联系表格是每个分页底部固定的 call to action，不再是一个分页（24 Dec 2026，Michael）。 -->
+<section class="block contact" id="contact">
   <div class="wrap contact-inner reveal">
     <p class="eyebrow">联系我 Contact</p>
     <h2 class="block-title">有个方向了？我们聊聊。</h2>
@@ -895,9 +895,9 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   </div>
 </section>
 
-<!-- Ownlly 是附带的社区，不是主业：只在「联系我」分页、表格下面出现，样式也压低（24 Dec 2026，Michael）。
+<!-- Ownlly 是附带的社区，不是主业：只在页面底部、联系表格下面出现，样式也压低（24 Dec 2026，Michael）。
      顶部不再放 Ownlly，避免访客以为这里是做交易，不是做贷款。 -->
-<section id="community" data-tab-panel="contact" aria-labelledby="community-h" style="border-top:1px solid var(--line);">
+<section id="community" aria-labelledby="community-h" style="border-top:1px solid var(--line);">
   <div class="wrap" style="padding-top:28px; padding-bottom:36px;">
     <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:14px; padding:20px 22px;">
       <div style="flex:1 1 300px; min-width:0;">
@@ -1162,7 +1162,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 <script src="comparison.js?v=20261203-calc-locale"></script>
 <script src="cases.js?v=20261215a"></script>
 <script src="motion.js?v=20261213b"></script>
-<script src="contact.js?v=20261224a"></script>
+<script src="contact.js?v=20261224e"></script>
 <script src="demo.js?v=20261214a"></script>
 </body>
 </html>
