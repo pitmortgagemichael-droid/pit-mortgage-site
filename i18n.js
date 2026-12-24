@@ -310,7 +310,7 @@
 "不一定。延长年限可能降低月供但增加总利息；转贷还需计算前期费用与原贷款的相关成本。":{en:"Not always. A longer term can lower the instalment but raise total interest. For a refinance, upfront costs and the old loan's costs count too.",ms:"Tidak semestinya. Tempoh lebih panjang boleh kurangkan ansuran tapi tambah jumlah faedah. Untuk refinance, kos awal dan kos loan lama juga dikira.",zh:"不一定。年限拉长月供会低，但总利息可能更多；Refinance 还要算前期费用和旧 Loan 的成本。"},
 "填完表格后，Michael 就会收到吗？":{en:"Does Michael receive the form once I fill it in?",ms:"Adakah Michael terima borang selepas saya isi?"},
 "会。按下按钮后，你填写的资料会先保存给 Michael，再打开 WhatsApp。在 WhatsApp 内按发送，他能更快回复你。本站不会替你发送任何消息。":{en:"Yes. When you press the button, what you typed is saved for Michael first, then WhatsApp opens. Press send in WhatsApp and he can reply sooner. This site never sends a message for you.",ms:"Ya. Apabila anda tekan butang, maklumat anda disimpan untuk Michael dahulu, kemudian WhatsApp dibuka. Tekan hantar dalam WhatsApp supaya dia boleh balas lebih cepat. Laman ini tidak menghantar mesej bagi pihak anda."},
-"OWNLLY 社区 Community":{en:"OWNLLY COMMUNITY",ms:"KOMUNITI OWNLLY"},
+"另外 · OWNLLY 社区 Community":{en:"ALSO · OWNLLY COMMUNITY",ms:"JUGA · KOMUNITI OWNLLY"},
 "加入 Ownlly 社区":{en:"Join the Ownlly community",ms:"Sertai komuniti Ownlly"},
 "真实案例、新手提问、看房心得、防骗提醒。用 Google 登录，免费，不用填表。":{en:"Real cases, beginner questions, property viewing notes and scam alerts. Sign in with Google, free, no forms.",ms:"Kes sebenar, soalan pemula, catatan lihat rumah dan amaran scam. Log masuk dengan Google, percuma, tiada borang.",zh:"真实 Case、新手发问、看屋心得、防骗提醒。用 Google 登入，免费，不用填表。"},
 "Real cases, beginner questions and scam alerts. Sign in with Google, free.":{zh:"Real cases, beginner questions and scam alerts. Sign in with Google, free.",en:" ",ms:" "},

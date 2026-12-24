@@ -420,7 +420,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 <link rel="stylesheet" href="professional.css?v=20261214a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
-<link rel="stylesheet" href="brand.css?v=20261224a">
+<link rel="stylesheet" href="brand.css?v=20261224b">
 <link rel="icon" href="assets/fuerdai-logo.jpeg">
 <link rel="canonical" href="https://fuerdai-mortgage.web.app/">
 <meta property="og:title" content="Michael Liang · 富二贷 | 房贷与转贷">
@@ -470,14 +470,6 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   </div>
 </header>
 <main id="page-home">
-
-<div class="announce"><div class="wrap">
-  <a href="#community" style="display:inline-flex; align-items:center; gap:8px; font-size:0.78rem; color:var(--muted); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 14px;">
-    <span class="dot-gold" style="width:5px;height:5px;border-radius:50%;background:var(--gold);"></span>
-    加入 Ownlly 社区 · 真实案例、新手提问、防骗提醒 ↓
-  </a>
-</div></div>
-
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -903,18 +895,20 @@ button:disabled { opacity:.5; cursor:not-allowed; }
   </div>
 </section>
 
-<section id="community" aria-labelledby="community-h" style="border-top:1px solid var(--line);">
-  <div class="wrap" style="padding-top:44px; padding-bottom:44px;">
-    <div style="display:flex; flex-wrap:wrap; gap:28px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:14px; padding:28px; background:var(--surface);">
+<!-- Ownlly 是附带的社区，不是主业：只在「联系我」分页、表格下面出现，样式也压低（24 Dec 2026，Michael）。
+     顶部不再放 Ownlly，避免访客以为这里是做交易，不是做贷款。 -->
+<section id="community" data-tab-panel="contact" aria-labelledby="community-h" style="border-top:1px solid var(--line);">
+  <div class="wrap" style="padding-top:28px; padding-bottom:36px;">
+    <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between; border:1px solid var(--line); border-radius:14px; padding:20px 22px;">
       <div style="flex:1 1 300px; min-width:0;">
-        <p class="eyebrow">OWNLLY 社区 Community</p>
-        <h2 id="community-h" class="block-title" style="margin-bottom:10px;">加入 Ownlly 社区</h2>
+        <p class="eyebrow" style="color:var(--muted);">另外 · OWNLLY 社区 Community</p>
+        <h2 id="community-h" style="margin:0 0 8px; font-size:1.05rem; font-weight:600;">加入 Ownlly 社区</h2>
         <p style="margin:0 0 6px; color:var(--muted); line-height:1.7;">真实案例、新手提问、看房心得、防骗提醒。用 Google 登录，免费，不用填表。</p>
-        <p style="margin:0 0 18px; color:var(--muted); font-size:0.88rem; line-height:1.6;">Real cases, beginner questions and scam alerts. Sign in with Google, free.</p>
-        <a class="btn btn-primary" href="https://ownlly.ownlly.workers.dev/join" target="_blank" rel="noopener">加入 Ownlly ↗</a>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:0.88rem; line-height:1.6;">Real cases, beginner questions and scam alerts. Sign in with Google, free.</p>
+        <a href="https://ownlly.ownlly.workers.dev/join" target="_blank" rel="noopener" style="color:var(--paper); font-weight:600; font-size:.92rem;">加入 Ownlly ↗</a>
       </div>
       <a href="https://ownlly.ownlly.workers.dev/join" target="_blank" rel="noopener" style="flex:0 0 auto; text-align:center; text-decoration:none; color:var(--muted); font-size:0.8rem;">
-        <img src="/assets/ownlly-qr.svg" alt="扫码加入 Ownlly 社区的二维码" width="176" height="176" loading="lazy" style="display:block; width:176px; height:176px; background:#fff; border-radius:10px; padding:6px; border:1px solid var(--line);">
+        <img src="/assets/ownlly-qr.svg" alt="扫码加入 Ownlly 社区的二维码" width="104" height="104" loading="lazy" style="display:block; width:104px; height:104px; background:#fff; border-radius:10px; padding:6px; border:1px solid var(--line);">
         <span style="display:block; margin-top:8px;">手机扫码加入 · Scan to join</span>
       </a>
     </div>
@@ -1164,7 +1158,7 @@ button:disabled { opacity:.5; cursor:not-allowed; }
 <p class="calc-note">暂时不需要身份证、收入或银行文件。</p>
 </form></dialog>
 
-<script src="i18n.js?v=20261223a"></script>
+<script src="i18n.js?v=20261224b"></script>
 <script src="comparison.js?v=20261203-calc-locale"></script>
 <script src="cases.js?v=20261215a"></script>
 <script src="motion.js?v=20261213b"></script>

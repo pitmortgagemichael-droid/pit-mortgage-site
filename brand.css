@@ -120,15 +120,13 @@ input:focus,select:focus,textarea:focus{ outline:2px solid #cc5a2855; outline-of
 .consult-band .btn,.consult-band a{ border-radius:999px; }
 
 /* ── community ── */
+/* Ownlly 是附带的社区，不是主业（24 Dec 2026）：浅色小卡，不用黑底和光晕，不抢「联系我」表格。 */
 #community{ border-top:0 !important; }
-#community .wrap > div{ background:var(--night) !important; border-color:var(--night-line) !important;
-  border-radius:22px !important; color:var(--cream); position:relative; overflow:hidden; isolation:isolate; }
-#community .wrap > div::after{ content:""; position:absolute; z-index:-1; width:420px; height:420px; right:-120px; top:-200px;
-  border-radius:50%; background:radial-gradient(circle,#cc5a28aa 0,#cc5a2800 65%); }
-#community .eyebrow{ color:var(--ember); }
-#community-h{ color:var(--cream); }
-#community p,#community span{ color:#cfc8bc !important; }
-#community img{ border:0 !important; }
+#community .wrap > div{ background:transparent !important; border-color:var(--line) !important; }
+#community .eyebrow{ color:var(--muted); }
+#community-h{ color:var(--paper); font-family:inherit; }
+#community p,#community span{ color:var(--muted) !important; }
+#community a[href*="ownlly"]:not(:has(img)){ color:#9c3f1a !important; }
 
 /* ── footer ── */
 footer.site{ background:var(--night); color:#bdb6aa; border-top:0; margin-top:0; }
