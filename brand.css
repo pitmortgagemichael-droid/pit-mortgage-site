@@ -80,8 +80,22 @@ section.strip{ background:var(--night-2); border-top:1px solid var(--night-line)
 
 /* ── tab bar ── */
 .tabbar{ background:#f6f2eaf2; border-bottom:1px solid var(--line); }
-.tab-btn{ border-radius:999px; color:var(--muted); font-weight:500; }
-.tab-btn.is-active{ background:var(--night); border-color:var(--night); color:var(--cream); }
+/* 每个分页都是一颗看得见的按钮（24 Dec 2026）。以前只有选中的那颗有形状，其余只是灰字，
+   访客看不出可以按；手机上更看不出后面还有分页。 */
+.tabbar-inner{ gap:8px; }
+.tab-btn{ border-radius:999px; color:#3a352f; font-weight:600;
+  border-color:#cfc5b3; background:#fffdf9; box-shadow:0 1px 0 rgba(22,20,18,.05); }
+.tab-btn:hover{ border-color:#9c3f1a; color:var(--paper); background:#fff; }
+.tab-btn:focus-visible{ outline:2px solid #9c3f1a; outline-offset:2px; }
+.tab-btn.is-active{ background:var(--night); border-color:var(--night); color:var(--cream); box-shadow:none; }
+/* 手机上放不下六颗：右边（或左边）还有分页时，边缘渐隐加一个箭头，提示可以滑。 */
+.tabbar::before,.tabbar::after{ position:absolute; top:0; bottom:0; width:54px; display:flex; align-items:center;
+  font-size:1.35rem; font-weight:700; color:#9c3f1a; pointer-events:none; opacity:0; transition:opacity .2s; z-index:1; }
+.tabbar::after{ content:"›"; right:0; justify-content:flex-end; padding-right:9px;
+  background:linear-gradient(90deg,rgba(246,242,234,0),#f6f2ea 62%); }
+.tabbar::before{ content:"‹"; left:0; justify-content:flex-start; padding-left:9px;
+  background:linear-gradient(270deg,rgba(246,242,234,0),#f6f2ea 62%); }
+.tabbar.more-right::after,.tabbar.more-left::before{ opacity:1; }
 
 /* ── content cards ── */
 .compare-shell,.calc-card,.svc-card,.proof-card,.team-card,.contact-inner form,.protection-table{

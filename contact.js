@@ -69,6 +69,21 @@
   var btns = [].slice.call(bar.querySelectorAll('.tab-btn'));
   var panels = [].slice.call(document.querySelectorAll('[data-tab-panel]'));
 
+  // 分页栏还能往哪边滑，就在那一边显示渐隐和箭头（样式在 brand.css）。
+  var strip = bar.querySelector('.tabbar-inner');
+  function markOverflow() {
+    if (!strip) return;
+    var max = strip.scrollWidth - strip.clientWidth;
+    bar.classList.toggle('more-right', max > 4 && strip.scrollLeft < max - 4);
+    bar.classList.toggle('more-left', strip.scrollLeft > 4);
+  }
+  if (strip) {
+    strip.addEventListener('scroll', markOverflow, { passive: true });
+    window.addEventListener('resize', markOverflow);
+    window.addEventListener('load', markOverflow);
+    markOverflow();
+  }
+
   function activate(name, scroll, writeHash) {
     if (!btns.some(function (b) { return b.dataset.tab === name; })) name = 'compare';
     btns.forEach(function (b) {
@@ -77,6 +92,12 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     panels.forEach(function (p) { p.hidden = p.dataset.tabPanel !== name; });
+    // 选中的那颗要整颗露出来，不被边缘的渐隐盖住（只滑分页栏本身，不动整个页面）。
+    var on = btns.filter(function (b) { return b.dataset.tab === name; })[0];
+    if (strip && on && strip.scrollWidth > strip.clientWidth) {
+      var want = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+      try { strip.scrollTo({ left: Math.max(0, want), behavior: 'smooth' }); } catch (e) { strip.scrollLeft = Math.max(0, want); }
+    }
     /* Only stamp the URL when the visitor actually pressed a tab. The page used to write
        #compare on every load, so the address in a saved tab or on the Home Screen carried an
        anchor to the calculator and Safari jumped there on the next open (15 Dec 2026). */
