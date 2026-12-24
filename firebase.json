@@ -11,7 +11,8 @@
       ".git/**",
       "**/.*",
       "**/node_modules/**",
-      "CASE-DRAFTS-not-public.md"
+      "CASE-DRAFTS-not-public.md",
+      "CLAUDE.md"
     ],
     "headers": [
       {
